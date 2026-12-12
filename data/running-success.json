@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-12T01:39:31.573Z",
+  "profile": {
+    "name": "",
+    "age": null,
+    "gender": "",
+    "vo2max": null,
+    "rhr": null,
+    "hrv": null,
+    "sleepScore": null,
+    "injuryFreeYears": null,
+    "notes": "",
+    "lifetimePBs": {}
+  },
+  "runs": [],
+  "records": [],
+  "friends": []
+}
