@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ランニングサクセス個人版（HUAWEI最適化）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#0E0F1A',
+            bgCard: '#171926',
+            bgElevated: '#1F2233',
+            gold: '#C9A36A',
+            goldLight: '#E2C391',
+            goldDark: '#9A7846',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0E0F1A;
+      color: #F1F5F9;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 84px;
+    }
+    /* Prevent iOS auto-zoom on input focus */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    /* Rank Colors (Success Game Style: S+ to G) */
+    .rank-Sp { background: linear-gradient(135deg, #FDE68A, #C9A36A, #F472B6); color: #0E0F1A; }
+    .rank-S { background: linear-gradient(135deg, #F472B6, #C084FC, #60A5FA); color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+    .rank-A { background: linear-gradient(135deg, #F43F5E, #FB7185); color: #fff; }
+    .rank-B { background: linear-gradient(135deg, #F97316, #FB923C); color: #fff; }
+    .rank-C { background: linear-gradient(135deg, #EAB308, #FACC15); color: #0E0F1A; }
+    .rank-D { background: linear-gradient(135deg, #22C55E, #4ADE80); color: #0E0F1A; }
+    .rank-E { background: linear-gradient(135deg, #06B6D4, #22D3EE); color: #0E0F1A; }
+    .rank-F { background: linear-gradient(135deg, #3B82F6, #60A5FA); color: #fff; }
+    .rank-G { background: linear-gradient(135deg, #64748B, #94A3B8); color: #fff; }
+
+    .text-rank-Sp { background: linear-gradient(135deg, #FDE68A, #C9A36A, #F472B6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .text-rank-S { background: linear-gradient(135deg, #F472B6, #C084FC, #60A5FA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .text-rank-A { color: #FB7185; }
+    .text-rank-B { color: #FB923C; }
+    .text-rank-C { color: #FACC15; }
+    .text-rank-D { color: #4ADE80; }
+    .text-rank-E { color: #22D3EE; }
+    .text-rank-F { color: #60A5FA; }
+    .text-rank-G { color: #94A3B8; }
+
+    /* Special Ability Badges */
+    .tokuno-blue {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      border: 1px solid #7DD3FC;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+      color: #ffffff;
+    }
+    .tokuno-red {
+      background: linear-gradient(180deg, #F87171 0%, #DC2626 100%);
+      border: 1px solid #FCA5A5;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
+      color: #ffffff;
+    }
+    .tokuno-neutral {
+      background: linear-gradient(180deg, #33384D 0%, #242838 100%);
+      border: 1px solid #474D66;
+      color: #CBD5E1;
+    }
+
+    /* Premium Player Card Surface */
+    .player-card-bg {
+      background: radial-gradient(circle at top right, rgba(201, 163, 106, 0.16), transparent 48%),
+                  linear-gradient(165deg, #1B1E2E 0%, #121421 100%);
+      border: 1px solid rgba(201, 163, 106, 0.28);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0E0F1A; }
+    ::-webkit-scrollbar-thumb { background: #2D3248; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#C9A36A]/30">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 bg-[#0E0F1A]/95 backdrop-blur-md border-b border-slate-800/90 px-3 sm:px-4 py-2.5">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#E2C391] to-[#9A7846] flex items-center justify-center font-black text-[#0E0F1A] text-sm shadow-md shrink-0">
+          RS
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white truncate">ランニングサクセス個人版</h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <button onclick="switchTab('sync')" id="headerSyncBadge" class="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 transition">
+              <span id="headerSyncDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+              <span id="headerSyncText">GitHub未設定</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="quickSyncAction()" id="headerSyncBtn" title="GitHubと同期" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-[#1F2233] hover:bg-[#2A2E45] text-[#E2C391] border border-[#C9A36A]/40 transition flex items-center gap-1">
+          <span id="headerSyncIcon">↻</span>
+          <span class="hidden sm:inline">同期</span>
+        </button>
+        <button onclick="loadSampleDataPrompt()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-[#1F2233] hover:bg-[#2A2E45] text-slate-300 border border-slate-700 transition">
+          サンプル読込
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-xl mx-auto px-3 sm:px-4 pt-4 pb-6">
+
+    <!-- ==================== TAB 1: 選手カード ==================== -->
+    <section id="tab-card" class="tab-panel space-y-4">
+      <div id="playerCardCapture" class="player-card-bg rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4">
+        <!-- Header Row -->
+        <div class="flex items-start justify-between gap-3 border-b border-slate-700/60 pb-3.5">
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="cardName" class="text-xl sm:text-2xl font-black text-white tracking-tight truncate">未設定ランナー</h2>
+              <span id="cardConditionBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#1F2233] text-[#E2C391] border border-[#C9A36A]/40">調子: 普通</span>
+            </div>
+            <div id="cardMeta" class="text-xs text-slate-400 flex flex-wrap gap-x-2.5 gap-y-1">
+              <span>使用基準: 男子プロ基準（性別未選択）</span>
+              <span>年齢補正なし</span>
+            </div>
+            <div class="flex items-center gap-2 pt-0.5 flex-wrap">
+              <span id="cardInjuryBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ケガリスク: 低</span>
+              <span id="cardUpdated" class="text-[10px] text-slate-500">査定更新: --</span>
+            </div>
+          </div>
+          <!-- Overall Score Box -->
+          <div class="flex flex-col items-center bg-[#0E0F1A]/85 border border-[#C9A36A]/40 rounded-xl px-3.5 py-2 shrink-0 min-w-[84px]">
+            <span class="text-[10px] font-bold text-[#C9A36A] tracking-wider">総合力</span>
+            <div class="flex items-baseline gap-1 mt-0.5">
+              <span id="cardOverallRank" class="text-2xl font-black text-rank-G">G</span>
+              <span id="cardOverallScore" class="text-xl font-black text-white">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Abilities + Radar Chart -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div id="abilityList" class="space-y-2"></div>
+          <div class="flex flex-col items-center justify-center">
+            <div id="radarChartContainer" class="w-full max-w-[230px] aspect-square"></div>
+          </div>
+        </div>
+
+        <!-- Race Craft Basis -->
+        <div id="raceCraftNote" class="text-[11px] text-slate-400 bg-[#0E0F1A]/60 rounded-lg px-3 py-2 border border-slate-800 flex items-center justify-between flex-wrap gap-1">
+          <span>レース巧者根拠: 0件</span>
+          <span class="text-amber-400 font-semibold">参考値</span>
+        </div>
+
+        <!-- Special Abilities -->
+        <div class="space-y-2 pt-1">
+          <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider">特殊能力（直近28日自動判定）</h3>
+          <div id="specialAbilitiesBox" class="flex flex-wrap gap-2">
+            <span class="tokuno-neutral text-xs font-bold px-3 py-1 rounded-md">特殊能力なし</span>
+          </div>
+          <p id="specialAbilitiesEvidence" class="text-[11px] text-slate-400 leading-relaxed"></p>
+        </div>
+
+        <!-- Efficiency Breakdown -->
+        <div class="bg-[#0E0F1A]/70 rounded-xl p-3 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-[#E2C391]">効率の内訳（ペース別適正レンジ評価）</h3>
+            <span id="effSampleCount" class="text-[10px] text-slate-400">対象ラン: 0件</span>
+          </div>
+          <div id="efficiencyBreakdown" class="grid grid-cols-3 gap-2 text-center"></div>
+          <p class="text-[10px] text-slate-500">※10分未満・ドリル除外、走行時間で重み付け。接地時間はペース中心±15ms、ピッチは±10spmを高得点域として両方向へ減点。</p>
+        </div>
+
+        <!-- Distance Aptitude -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider">距離適性（プロ含む絶対評価）</h3>
+            <span class="text-[10px] text-slate-400">※主適性も100固定せず絶対値表示</span>
+          </div>
+          <div id="distanceAptitudeGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Growth Chart Card -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">成長グラフ（総合査定推移）</h3>
+            <p class="text-[10px] text-slate-400">ラン実施日基準・週1点集計（過去データ遡及反映）</p>
+          </div>
+          <div class="flex bg-[#0E0F1A] rounded-lg p-0.5 border border-slate-800 text-[11px] font-semibold">
+            <button onclick="setGrowthPeriod('1m')" data-period="1m" class="growth-period-btn px-2 py-1 rounded-md text-slate-400">1か月</button>
+            <button onclick="setGrowthPeriod('3m')" data-period="3m" class="growth-period-btn px-2 py-1 rounded-md bg-[#C9A36A] text-[#0E0F1A]">3か月</button>
+            <button onclick="setGrowthPeriod('6m')" data-period="6m" class="growth-period-btn px-2 py-1 rounded-md text-slate-400">6か月</button>
+            <button onclick="setGrowthPeriod('all')" data-period="all" class="growth-period-btn px-2 py-1 rounded-md text-slate-400">全期間</button>
+          </div>
+        </div>
+        <div id="growthChartContainer" class="w-full h-44 bg-[#0E0F1A]/60 rounded-xl border border-slate-800/80 flex items-center justify-center overflow-hidden">
+          <span class="text-xs text-slate-500">ランを登録すると推移グラフが表示されます</span>
+        </div>
+      </div>
+
+      <!-- X Share Action -->
+      <button onclick="copyXShareText()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#C9A36A] to-[#9A7846] hover:from-[#E2C391] hover:to-[#C9A36A] text-[#0E0F1A] font-black text-sm shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98]">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X投稿用テキストをコピー
+      </button>
+    </section>
+
+    <!-- ==================== TAB 2: ラン登録 ==================== -->
+    <section id="tab-add" class="tab-panel hidden space-y-4">
+      <!-- HUAWEI Health Export Guide -->
+      <details class="bg-bgCard rounded-2xl border border-[#C9A36A]/35 overflow-hidden">
+        <summary class="px-4 py-3.5 text-sm font-bold text-[#E2C391] cursor-pointer flex items-center justify-between select-none">
+          <span>📱 HUAWEI Health からのデータ書き出し手順</span>
+          <span class="text-xs text-slate-400">開閉</span>
+        </summary>
+        <div class="px-4 pb-4 pt-2 text-xs text-slate-300 space-y-2.5 border-t border-slate-800 leading-relaxed">
+          <div>
+            <p class="font-bold text-white mb-1">① ファイル書き出し（TCX推奨）</p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-300">
+              <li>HUAWEI Healthアプリ ＞「エクササイズ記録」から対象のランを開く</li>
+              <li>右上の共有アイコン（または「…」）＞「ルートのエクスポート」</li>
+              <li><span class="text-[#E2C391] font-bold">TCX形式</span>を選択して保存（GPXより心拍・ピッチが残りやすいため推奨）</li>
+              <li>下の「TCX / GPX / CSV 一括読み込み」から複数ファイルまとめて選択</li>
+            </ol>
+          </div>
+          <div>
+            <p class="font-bold text-white mb-1">② 接地時間・上下動・ストライドも取り込む場合</p>
+            <p class="text-slate-300">HUAWEIのTCX書き出しではランニングダイナミクスが省かれることがあります。ワークアウト詳細画面の<span class="text-[#E2C391] font-bold">スクリーンショット</span>を下のAI読み取りにアップすると自動抽出します。</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1. File Import -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">📂 TCX / GPX / CSV 一括読み込み</h3>
+          <span class="text-[10px] bg-[#C9A36A]/20 text-[#E2C391] px-2 py-0.5 rounded-full font-semibold">複数ファイル対応</span>
+        </div>
+        <label class="block w-full border-2 border-dashed border-slate-700 hover:border-[#C9A36A] rounded-xl p-5 text-center cursor-pointer transition bg-[#0E0F1A]/50">
+          <input type="file" id="fileImportInput" multiple accept=".tcx,.gpx,.csv" class="hidden" onchange="handleFileImport(event)">
+          <div class="text-[#E2C391] font-bold text-sm mb-1">ファイルを選択（複数可）</div>
+          <div class="text-[11px] text-slate-400">.tcx / .gpx / .csv（201件以上も分割処理・Garmin CSV厳密判定対応）</div>
+        </label>
+        <div id="importResultBox" class="hidden text-xs rounded-xl p-3 bg-[#0E0F1A] border border-slate-700 space-y-1"></div>
+      </div>
+
+      <!-- 2. Screenshot AI Reader -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">📸 スクリーンショットAI読み取り</h3>
+          <span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full font-semibold">Gemini AI</span>
+        </div>
+        <p class="text-xs text-slate-400">HUAWEI Healthの詳細スクショをアップすると、日付・距離・時間・心拍・ピッチ・接地時間・上下動・ストライドを抽出し、下のフォームに入力します。</p>
+        <label class="block w-full border-2 border-dashed border-indigo-500/40 hover:border-indigo-400 rounded-xl p-4 text-center cursor-pointer transition bg-indigo-950/20">
+          <input type="file" id="screenshotInput" accept="image/*" class="hidden" onchange="handleScreenshotUpload(event)">
+          <div class="text-indigo-300 font-bold text-sm">スクショ画像を選択して読み取る</div>
+        </label>
+        <div id="screenshotStatus" class="hidden text-xs text-indigo-300 bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-3 flex items-center gap-2">
+          <div class="w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
+          <span id="screenshotStatusText">画像を解析中...</span>
+        </div>
+      </div>
+
+      <!-- 3. Manual Run Entry -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+        <h3 class="text-sm font-bold text-white">✍️ ランの手入力 / 確認して登録</h3>
+        <form id="manualRunForm" onsubmit="submitManualRun(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">日付 *</label>
+              <input type="date" id="runDate" required class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">開始時刻</label>
+              <input type="time" id="runTime" value="07:00" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">距離 (km) *</label>
+              <input type="number" step="0.01" min="0.1" id="runDistance" placeholder="例: 10.00" required class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">時間 (mm:ss / h:mm:ss) *</label>
+              <input type="text" id="runDuration" placeholder="例: 45:30" required class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">種別</label>
+              <select id="runType" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+                <option value="jog">ジョグ / Eペース</option>
+                <option value="workout">ポイント練 / 閾値・インターバル</option>
+                <option value="race">レース（公式・TT）</option>
+                <option value="drill">ドリル / 流し（効率査定除外）</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">平均心拍 (bpm)</label>
+              <input type="number" id="runAvgHr" placeholder="例: 152" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">ピッチ (spm)</label>
+              <input type="number" id="runCadence" placeholder="180" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">接地時間 (ms)</label>
+              <input type="number" id="runGct" placeholder="215" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">上下動 (cm)</label>
+              <input type="number" step="0.1" id="runVo" placeholder="7.8" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">ストライド (cm)</label>
+              <input type="number" id="runStride" placeholder="122" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <input type="checkbox" id="runAlsoRecord" class="w-4 h-4 rounded accent-[#C9A36A]">
+            <label for="runAlsoRecord" class="text-xs text-slate-300">該当距離であれば「記録台帳」にも自動登録する</label>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#C9A36A] hover:bg-[#E2C391] text-[#0E0F1A] font-black text-sm shadow-md transition">
+            このランを登録して査定を更新
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 記録・履歴 ==================== -->
+    <section id="tab-records" class="tab-panel hidden space-y-4">
+      <!-- Record Ledger -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white">🏆 記録台帳（直近1年ベスト自動判定）</h3>
+            <p class="text-[10px] text-slate-400">365日以内の最速が直近ベスト。常時上位2件表示・3件目以降は展開。</p>
+          </div>
+          <button onclick="toggleAddRecordForm()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#C9A36A] hover:bg-[#E2C391] text-[#0E0F1A]">
+            + 記録追加
+          </button>
+        </div>
+
+        <form id="addRecordForm" onsubmit="submitRecord(event)" class="hidden bg-[#0E0F1A]/90 p-3 rounded-xl border border-slate-700 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">距離</label>
+              <select id="recDist" class="w-full bg-bgElevated border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                <option value="1km">1km</option>
+                <option value="1500m">1500m</option>
+                <option value="3000m">3000m</option>
+                <option value="5000m" selected>5000m</option>
+                <option value="10000m">10000m</option>
+                <option value="half">ハーフマラソン</option>
+                <option value="full">フルマラソン</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">タイム (mm:ss / h:mm:ss)</label>
+              <input type="text" id="recTime" placeholder="例: 19:45" required class="w-full bg-bgElevated border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">日付</label>
+              <input type="date" id="recDate" required class="w-full bg-bgElevated border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">種別</label>
+              <select id="recType" class="w-full bg-bgElevated border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                <option value="official">公式記録 / レース</option>
+                <option value="split">通過ベスト（ラップ根拠あり）</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="flex-1 py-2 rounded-lg bg-[#C9A36A] text-[#0E0F1A] text-xs font-black">台帳に追加</button>
+            <button type="button" onclick="toggleAddRecordForm()" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs">キャンセル</button>
+          </div>
+        </form>
+
+        <div id="recordsLedgerList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Imported Runs List -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white">🏃 取り込んだラン一覧</h3>
+            <p id="runsCountLabel" class="text-[10px] text-slate-400">全 0 件</p>
+          </div>
+          <button id="toggleAllRunsBtn" onclick="toggleShowAllRuns()" class="hidden text-xs font-semibold text-[#E2C391] hover:underline">
+            すべて表示
+          </button>
+        </div>
+        <div id="runsListContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 基礎・仲間比較 ==================== -->
+    <section id="tab-profile" class="tab-panel hidden space-y-5">
+      <!-- Sub-section 1: Profile & Lifetime PBs -->
+      <form id="profileForm" onsubmit="saveProfile(event)" class="space-y-4">
+        <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+          <h3 class="text-sm font-bold text-white">👤 基礎データ・コンディション指標</h3>
+          <p class="text-[11px] text-slate-400">未入力の項目は推測で埋めません。性別未選択時は使用基準を選手カードに明示します。</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">表示名</label>
+              <input type="text" id="profName" placeholder="例: 横浜ランナー" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">性別（基準選択）</label>
+              <select id="profGender" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+                <option value="">未選択</option>
+                <option value="male">男性</option>
+                <option value="female">女性</option>
+                <option value="other">その他</option>
+                <option value="no_answer">回答しない</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">年齢（未入力可）</label>
+              <input type="number" id="profAge" min="10" max="110" placeholder="未入力" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">VO2max</label>
+              <input type="number" step="0.1" id="profVo2" placeholder="例: 54" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">安静時心拍 (bpm)</label>
+              <input type="number" id="profRhr" placeholder="例: 48" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">HRV (ms)</label>
+              <input type="number" id="profHrv" placeholder="例: 65" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">睡眠スコア (0-100)</label>
+              <input type="number" id="profSleep" min="0" max="100" placeholder="例: 82" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">ケガなし年数</label>
+              <input type="number" step="0.5" min="0" id="profInjuryFree" placeholder="例: 2.0" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">持病フラグ・注意点（任意）</label>
+            <input type="text" id="profNotes" placeholder="例: 左膝に違和感あり、喘息持ち など" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">🏅 生涯 PB（自己ベスト）</h3>
+            <p class="text-[10px] text-slate-400">日付が分からない場合は「不明」にチェックしてください（日付は捏造しません）。</p>
+          </div>
+          <div id="lifetimePbInputs" class="space-y-2"></div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#C9A36A] hover:bg-[#E2C391] text-[#0E0F1A] font-black text-sm shadow-lg transition">
+          基礎データを保存して再査定する
+        </button>
+      </form>
+
+      <!-- Sub-section 2: Friend Comparison (Status Code) -->
+      <div class="border-t border-slate-800 pt-5 space-y-4">
+        <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">🔑 自分のステータスコード発行（任意）</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">含まれるのは「表示名・総合・6能力・距離適性・日付」のみ。生のランデータ・GPS・健康指標・GitHubトークンは一切含みません。</p>
+          </div>
+          <textarea id="myStatusCodeBox" readonly rows="3" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-xl p-2.5 text-xs font-mono text-[#E2C391] break-all"></textarea>
+          <button onclick="copyMyStatusCode()" class="w-full py-2.5 rounded-xl bg-bgElevated hover:bg-slate-700 text-[#E2C391] border border-[#C9A36A]/40 font-bold text-sm transition">
+            ステータスコードをコピー
+          </button>
+        </div>
+
+        <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+          <h3 class="text-sm font-bold text-white">🤝 仲間内ランキング比較</h3>
+          <div class="flex gap-2">
+            <input type="text" id="friendCodeInput" placeholder="仲間のコード (RS1:...) を貼り付け" class="flex-1 bg-[#0E0F1A] border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+            <button onclick="importFriendCode()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shrink-0">追加</button>
+          </div>
+          <div class="flex items-center justify-end">
+            <select id="rankingSortKey" onchange="renderRankingTable()" class="bg-[#0E0F1A] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+              <option value="overall">総合で並べ替え</option>
+              <option value="speed">スピード順</option>
+              <option value="cardio">心肺順</option>
+              <option value="endurance">持久力順</option>
+              <option value="recovery">回復力順</option>
+              <option value="efficiency">効率順</option>
+              <option value="raceCraft">レース巧者順</option>
+            </select>
+          </div>
+          <div id="rankingTableContainer" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 同期・設定（GitHub API連携） ==================== -->
+    <section id="tab-sync" class="tab-panel hidden space-y-4">
+      <!-- Security Notice -->
+      <div class="bg-[#1B1E2E] border border-[#C9A36A]/40 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
+        <div class="font-bold text-[#E2C391] flex items-center gap-1.5">
+          <span>🔒 セキュリティ設計について</span>
+        </div>
+        <p class="leading-relaxed text-[11px]">
+          GitHubの接続設定とアクセストークン（PAT）は、<strong>この端末のブラウザ（localStorage専用キー）のみに保存</strong>されます。GitHubへアップロードされるJSONデータ本体やステータスコードには絶対に混入しません。
+        </p>
+      </div>
+
+      <!-- GitHub Config Form -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">☁️ GitHub プライベートリポジトリ連携</h3>
+          <span id="syncPanelStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">未設定</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">GitHub ユーザー名 / Owner</label>
+            <input type="text" id="ghOwner" placeholder="例: your-username" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">リポジトリ名</label>
+            <input type="text" id="ghRepo" placeholder="例: running-success-data" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">ブランチ名</label>
+            <input type="text" id="ghBranch" value="main" placeholder="main" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">JSONファイルパス</label>
+            <input type="text" id="ghPath" value="data/running-success.json" placeholder="data/running-success.json" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Fine-grained Personal Access Token (PAT)</label>
+          <div class="relative flex items-center">
+            <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" class="w-full bg-[#0E0F1A] border border-slate-700 rounded-lg pl-3 pr-16 py-2 text-white font-mono">
+            <button type="button" onclick="toggleTokenVisibility()" id="toggleTokenBtn" class="absolute right-2 text-[11px] font-bold px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white">
+              表示
+            </button>
+          </div>
+        </div>
+
+        <!-- Auto Sync Toggles -->
+        <div class="space-y-2 pt-1 border-t border-slate-800">
+          <label class="flex items-center justify-between gap-3 cursor-pointer py-1">
+            <div>
+              <div class="text-xs font-bold text-white">変更時に自動でGitHubへ保存（Auto Push）</div>
+              <div class="text-[10px] text-slate-400">ラン追加・削除・基礎データ更新から1.5秒後に自動送信</div>
+            </div>
+            <input type="checkbox" id="ghAutoPush" onchange="saveGithubConfig(false)" class="w-5 h-5 accent-[#C9A36A] shrink-0">
+          </label>
+          <label class="flex items-center justify-between gap-3 cursor-pointer py-1">
+            <div>
+              <div class="text-xs font-bold text-white">アプリ起動時に自動で最新を取得（Auto Pull）</div>
+              <div class="text-[10px] text-slate-400">別端末（PC/iPhone）での更新を起動時に自動反映</div>
+            </div>
+            <input type="checkbox" id="ghAutoPull" onchange="saveGithubConfig(false)" class="w-5 h-5 accent-[#C9A36A] shrink-0">
+          </label>
+        </div>
+
+        <!-- Save Config + Connection Test -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="saveGithubConfig(true)" class="py-2.5 rounded-xl bg-[#C9A36A] hover:bg-[#E2C391] text-[#0E0F1A] font-black text-xs transition">
+            設定を保存
+          </button>
+          <button onclick="testGithubConnection()" class="py-2.5 rounded-xl bg-bgElevated hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs transition">
+            接続テスト
+          </button>
+        </div>
+
+        <!-- Test Result Box -->
+        <div id="ghTestResultBox" class="hidden text-xs rounded-xl p-3 border leading-relaxed"></div>
+
+        <!-- Push / Pull Manual Actions -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+          <button onclick="pushToGithub()" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition">
+            ⬆ GitHubへ今すぐ保存 (Push)
+          </button>
+          <button onclick="pullFromGithub()" class="py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow transition">
+            ⬇ GitHubから最新を取得 (Pull)
+          </button>
+        </div>
+
+        <!-- Sync History & Status -->
+        <div class="bg-[#0E0F1A]/80 rounded-xl p-3 border border-slate-800 space-y-1 text-[11px]">
+          <div class="flex justify-between">
+            <span class="text-slate-400">最終同期日時:</span>
+            <span id="syncLastTime" class="text-slate-200 font-mono">--</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">最新コミットSHA:</span>
+            <span id="syncLastSha" class="text-[#E2C391] font-mono">--</span>
+          </div>
+          <div id="syncLastErrorWrap" class="hidden pt-1.5 mt-1.5 border-t border-rose-900/60 text-rose-300">
+            <span class="font-bold">直近のエラー:</span> <span id="syncLastError"></span>
+          </div>
+        </div>
+
+        <button onclick="confirmClearGithubConfig()" class="w-full py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 font-bold text-xs transition">
+          接続設定とトークンを削除
+        </button>
+      </div>
+
+      <!-- Collapsible PAT Setup Guide -->
+      <details class="bg-bgCard rounded-2xl border border-slate-800 overflow-hidden">
+        <summary class="px-4 py-3.5 text-xs font-bold text-[#E2C391] cursor-pointer flex items-center justify-between select-none">
+          <span>📖 GitHub Fine-grained PAT の作り方ガイド</span>
+          <span class="text-slate-400">開閉</span>
+        </summary>
+        <ol class="px-4 pb-4 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800 list-decimal list-inside leading-relaxed">
+          <li>GitHubでデータ保存用の<strong>Private（非公開）リポジトリ</strong>を1つ新規作成します（例: <code class="text-[#E2C391]">running-success-data</code>）。作成時に「Add a README file」にチェックを入れると <code class="text-[#E2C391]">main</code> ブランチがすぐ作られます。</li>
+          <li>GitHub右上のアイコン ＞ <strong>Settings</strong> ＞ 左メニュー最下部の <strong>Developer settings</strong> を開きます。</li>
+          <li><strong>Personal access tokens</strong> ＞ <strong>Fine-grained tokens</strong> ＞ <strong>Generate new token</strong> を押します。</li>
+          <li>Repository access で <strong>Only select repositories</strong> を選び、手順1で作ったプライベートリポジトリ<strong>1つだけ</strong>を指定します。</li>
+          <li>Permissions ＞ Repository permissions の <strong>Contents</strong> を <strong>Read and write</strong> に変更してトークンを生成します。</li>
+          <li>発行された <code class="text-[#E2C391]">github_pat_...</code> を上の入力欄に貼り付けて「設定を保存」→「接続テスト」を押してください。</li>
+        </ol>
+      </details>
+
+      <!-- Local JSON Backup (Offline Escape Hatch) -->
+      <div class="bg-bgCard rounded-2xl p-4 border border-slate-800 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold text-white">💾 ローカルJSONバックアップ（オフライン退避）</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">GitHub連携を使わない場合や、手元にバックアップを残したい場合にご利用ください。</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="exportBackupJson()" class="py-2.5 rounded-xl bg-bgElevated hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs">
+            JSON書き出し
+          </button>
+          <label class="py-2.5 rounded-xl bg-bgElevated hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs text-center cursor-pointer">
+            JSONから復元
+            <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)">
+          </label>
+        </div>
+        <button onclick="confirmResetData()" class="w-full py-2 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 border border-rose-800/40 font-bold text-xs">
+          ローカルのラン・基礎データをすべて初期化
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom 5-Tab Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0E0F1A]/95 backdrop-blur-md border-t border-slate-800 px-1.5">
+    <div class="max-w-xl mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('card')" data-tab="card" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#E2C391]">
+        <span class="text-lg leading-none">🃏</span>
+        <span class="text-[10px] font-bold">選手カード</span>
+      </button>
+      <button onclick="switchTab('add')" data-tab="add" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">➕</span>
+        <span class="text-[10px] font-bold">ラン登録</span>
+      </button>
+      <button onclick="switchTab('records')" data-tab="records" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">🏆</span>
+        <span class="text-[10px] font-bold">記録・履歴</span>
+      </button>
+      <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">👤</span>
+        <span class="text-[10px] font-bold">基礎・比較</span>
+      </button>
+      <button onclick="switchTab('sync')" data-tab="sync" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">☁️</span>
+        <span class="text-[10px] font-bold">同期・設定</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-bold text-white">確認</h3>
+      <p id="confirmMessage" class="text-xs text-slate-300 leading-relaxed"></p>
+      <div class="flex gap-2 justify-end">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">キャンセル</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-lg bg-[#C9A36A] text-[#0E0F1A] text-xs font-black">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl border max-w-[90vw] text-center transition-all"></div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & STANDARDS
+    // =========================================================================
+    const STORAGE_KEY = 'running_success_huawei_v1';
+    const GH_CONFIG_KEY = 'running_success_gh_config_v1'; // Strictly isolated from appState
+
+    const DISTANCES = [
+      { key: '1km', label: '1km', meters: 1000, inAptitude: false },
+      { key: '1500m', label: '1500m', meters: 1500, inAptitude: true },
+      { key: '3000m', label: '3000m', meters: 3000, inAptitude: true },
+      { key: '5000m', label: '5000m', meters: 5000, inAptitude: true },
+      { key: '10000m', label: '10000m', meters: 10000, inAptitude: true },
+      { key: 'half', label: 'ハーフ', meters: 21097.5, inAptitude: true },
+      { key: 'full', label: 'フル', meters: 42195, inAptitude: true }
+    ];
+
+    const PRO_STANDARDS = {
+      male: {
+        '1km': 132, '1500m': 206, '3000m': 440, '5000m': 755,
+        '10000m': 1571, 'half': 3451, 'full': 7235
+      },
+      female: {
+        '1km': 149, '1500m': 229, '3000m': 486, '5000m': 840,
+        '10000m': 1734, 'half': 3772, 'full': 7796
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let appState = createEmptyState();
+    let ghConfig = createEmptyGhConfig();
+    let currentRating = null;
+    let growthPeriod = '3m';
+    let showAllRuns = false;
+    let expandedLedgerKeys = {};
+    let confirmCallback = null;
+    let autoPushTimer = null;
+    let syncState = { status: 'unconfigured', lastTime: null, lastSha: null, lastError: null };
+
+    function createEmptyState() {
+      return {
+        profile: {
+          name: '', age: null, gender: '', vo2max: null, rhr: null,
+          hrv: null, sleepScore: null, injuryFreeYears: null, notes: '',
+          lifetimePBs: {}
+        },
+        runs: [],
+        records: [],
+        friends: []
+      };
+    }
+
+    function createEmptyGhConfig() {
+      return {
+        owner: '',
+        repo: '',
+        branch: 'main',
+        path: 'data/running-success.json',
+        token: '',
+        autoPush: false,
+        autoPull: false,
+        lastTime: null,
+        lastSha: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...createEmptyState(),
+            ...parsed,
+            profile: { ...createEmptyState().profile, ...(parsed.profile || {}) }
+          };
+        }
+      } catch (e) { console.error(e); }
+
+      try {
+        const rawGh = localStorage.getItem(GH_CONFIG_KEY);
+        if (rawGh) {
+          ghConfig = { ...createEmptyGhConfig(), ...JSON.parse(rawGh) };
+        }
+      } catch (e) { console.error(e); }
+
+      if (isGhConfigured()) {
+        syncState.status = 'synced';
+        syncState.lastTime = ghConfig.lastTime;
+        syncState.lastSha = ghConfig.lastSha;
+      } else {
+        syncState.status = 'unconfigured';
+      }
+    }
+
+    function saveState(triggerAutoPush = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('ブラウザの保存容量が上限に達しました', 'error');
+      }
+      if (triggerAutoPush && isGhConfigured() && ghConfig.autoPush) {
+        scheduleAutoPush();
+      }
+    }
+
+    function isGhConfigured() {
+      return Boolean(ghConfig.owner && ghConfig.repo && ghConfig.path && ghConfig.token);
+    }
+
+    // =========================================================================
+    // UTF-8 SAFE BASE64 HELPERS (For Japanese JSON <-> GitHub Contents API)
+    // =========================================================================
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = b64.replace(/\s/g, '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    // =========================================================================
+    // GITHUB API DIRECT SYNC ENGINE
+    // =========================================================================
+    function updateSyncUI() {
+      const dot = document.getElementById('headerSyncDot');
+      const text = document.getElementById('headerSyncText');
+      const panelBadge = document.getElementById('syncPanelStatusBadge');
+      const icon = document.getElementById('headerSyncIcon');
+
+      const map = {
+        unconfigured: { dot: 'bg-slate-500', label: 'GitHub未設定', cls: 'bg-slate-800 text-slate-400 border-slate-700' },
+        synced:       { dot: 'bg-emerald-400', label: '同期済み', cls: 'bg-emerald-950/70 text-emerald-300 border-emerald-700/60' },
+        syncing:      { dot: 'bg-[#E2C391] animate-pulse', label: '同期中...', cls: 'bg-[#C9A36A]/20 text-[#E2C391] border-[#C9A36A]/50' },
+        error:        { dot: 'bg-rose-500', label: '同期エラー', cls: 'bg-rose-950/70 text-rose-300 border-rose-700/60' }
+      };
+      const st = map[syncState.status] || map.unconfigured;
+
+      dot.className = `w-1.5 h-1.5 rounded-full ${st.dot}`;
+      text.textContent = st.label;
+      panelBadge.textContent = st.label;
+      panelBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${st.cls}`;
+
+      if (syncState.status === 'syncing') icon.classList.add('animate-spin');
+      else icon.classList.remove('animate-spin');
+
+      document.getElementById('syncLastTime').textContent = syncState.lastTime || '--';
+      document.getElementById('syncLastSha').textContent = syncState.lastSha ? syncState.lastSha.slice(0, 7) : '--';
+
+      const errWrap = document.getElementById('syncLastErrorWrap');
+      if (syncState.lastError) {
+        errWrap.classList.remove('hidden');
+        document.getElementById('syncLastError').textContent = syncState.lastError;
+      } else {
+        errWrap.classList.add('hidden');
+      }
+    }
+
+    function renderSyncForm() {
+      document.getElementById('ghOwner').value = ghConfig.owner || '';
+      document.getElementById('ghRepo').value = ghConfig.repo || '';
+      document.getElementById('ghBranch').value = ghConfig.branch || 'main';
+      document.getElementById('ghPath').value = ghConfig.path || 'data/running-success.json';
+      document.getElementById('ghToken').value = ghConfig.token || '';
+      document.getElementById('ghAutoPush').checked = !!ghConfig.autoPush;
+      document.getElementById('ghAutoPull').checked = !!ghConfig.autoPull;
+      updateSyncUI();
+    }
+
+    function toggleTokenVisibility() {
+      const input = document.getElementById('ghToken');
+      const btn = document.getElementById('toggleTokenBtn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '隠す';
+      } else {
+        input.type = 'password';
+        btn.textContent = '表示';
+      }
+    }
+
+    function saveGithubConfig(showNotify = true) {
+      ghConfig.owner = document.getElementById('ghOwner').value.trim();
+      ghConfig.repo = document.getElementById('ghRepo').value.trim();
+      ghConfig.branch = document.getElementById('ghBranch').value.trim() || 'main';
+      ghConfig.path = document.getElementById('ghPath').value.trim().replace(/^\/+/, '') || 'data/running-success.json';
+      ghConfig.token = document.getElementById('ghToken').value.trim();
+      ghConfig.autoPush = document.getElementById('ghAutoPush').checked;
+      ghConfig.autoPull = document.getElementById('ghAutoPull').checked;
+
+      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+      syncState.status = isGhConfigured() ? 'synced' : 'unconfigured';
+      syncState.lastError = null;
+      updateSyncUI();
+      if (showNotify) showToast('GitHub接続設定を端末に保存しました', 'success');
+    }
+
+    function ghHeaders() {
+      return {
+        'Authorization': `Bearer ${ghConfig.token}`,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+    }
+
+    async function testGithubConnection() {
+      saveGithubConfig(false);
+      const resBox = document.getElementById('ghTestResultBox');
+      if (!isGhConfigured()) {
+        resBox.className = 'text-xs rounded-xl p-3 border bg-rose-950/50 border-rose-700/60 text-rose-200';
+        resBox.textContent = 'ユーザー名・リポジトリ名・パス・PATをすべて入力してください。';
+        resBox.classList.remove('hidden');
+        return;
+      }
+
+      syncState.status = 'syncing';
+      updateSyncUI();
+      resBox.className = 'text-xs rounded-xl p-3 border bg-[#0E0F1A] border-slate-700 text-slate-300';
+      resBox.textContent = 'GitHub APIへ接続テスト中...';
+      resBox.classList.remove('hidden');
+
+      try {
+        const repoUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}`;
+        const repoResp = await fetch(repoUrl, { headers: ghHeaders(), cache: 'no-store' });
+        if (!repoResp.ok) {
+          const msg = repoResp.status === 401 ? 'トークンが無効または期限切れです (401)' :
+                      repoResp.status === 404 ? 'リポジトリが見つからないか、トークンに権限がありません (404)' :
+                      `リポジトリ取得エラー (HTTP ${repoResp.status})`;
+          throw new Error(msg);
+        }
+        const repoData = await repoResp.json();
+
+        // Check target JSON file existence
+        const fileUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${ghConfig.path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ghConfig.branch)}`;
+        const fileResp = await fetch(fileUrl, { headers: ghHeaders(), cache: 'no-store' });
+        let fileMsg = '';
+        if (fileResp.ok) {
+          fileMsg = `対象ファイル (${ghConfig.path}) を確認しました。Push/Pull可能です。`;
+        } else if (fileResp.status === 404) {
+          fileMsg = `対象ファイル (${ghConfig.path}) は未作成です。「GitHubへ今すぐ保存 (Push)」で新規作成されます。`;
+        } else {
+          throw new Error(`ファイル確認エラー (HTTP ${fileResp.status})`);
+        }
+
+        syncState.status = 'synced';
+        syncState.lastError = null;
+        updateSyncUI();
+        resBox.className = 'text-xs rounded-xl p-3 border bg-emerald-950/50 border-emerald-700/60 text-emerald-200';
+        resBox.innerHTML = `<strong>✅ 接続成功:</strong> ${repoData.full_name}（${repoData.private ? 'Private' : 'Public'}）<br>${fileMsg}`;
+      } catch (err) {
+        syncState.status = 'error';
+        syncState.lastError = err.message;
+        updateSyncUI();
+        resBox.className = 'text-xs rounded-xl p-3 border bg-rose-950/50 border-rose-700/60 text-rose-200';
+        resBox.textContent = `❌ 接続失敗: ${err.message}`;
+      }
+    }
+
+    function scheduleAutoPush() {
+      clearTimeout(autoPushTimer);
+      autoPushTimer = setTimeout(() => {
+        pushToGithub(true);
+      }, 1500);
+    }
+
+    async function pushToGithub(isAuto = false, retryCount = 0) {
+      if (!isGhConfigured()) {
+        if (!isAuto) showToast('先にGitHub接続設定を入力・保存してください', 'error');
+        return;
+      }
+
+      syncState.status = 'syncing';
+      syncState.lastError = null;
+      updateSyncUI();
+
+      const encodedPath = ghConfig.path.split('/').map(encodeURIComponent).join('/');
+      const baseUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${encodedPath}`;
+
+      try {
+        // 1. Fetch current SHA if file exists
+        let existingSha = null;
+        const getResp = await fetch(`${baseUrl}?ref=${encodeURIComponent(ghConfig.branch)}`, {
+          headers: ghHeaders(),
+          cache: 'no-store'
+        });
+        if (getResp.ok) {
+          const fileInfo = await getResp.json();
+          existingSha = fileInfo.sha;
+        } else if (getResp.status !== 404) {
+          throw new Error(`事前確認失敗 (HTTP ${getResp.status})`);
+        }
+
+        // 2. Build clean payload (NEVER include ghConfig or PAT)
+        const cleanJson = JSON.stringify({
+          schemaVersion: 1,
+          updatedAt: new Date().toISOString(),
+          profile: appState.profile,
+          runs: appState.runs,
+          records: appState.records,
+          friends: appState.friends
+        }, null, 2);
+
+        const body = {
+          message: `Sync running-success data (${new Date().toLocaleString('ja-JP')})`,
+          content: utf8ToBase64(cleanJson),
+          branch: ghConfig.branch
+        };
+        if (existingSha) body.sha = existingSha;
+
+        const putResp = await fetch(baseUrl, {
+          method: 'PUT',
+          headers: { ...ghHeaders(), 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        // Handle 409 Conflict (concurrent update from another device) with 1 auto-retry
+        if (putResp.status === 409 && retryCount < 1) {
+          return await pushToGithub(isAuto, retryCount + 1);
+        }
+
+        if (!putResp.ok) {
+          const errText = putResp.status === 409
+            ? '競合(409)が発生しました。一度Pullして最新を取得してください。'
+            : putResp.status === 403
+            ? '書き込み権限がありません。PATのContents権限をRead and writeにしてください (403)'
+            : `保存失敗 (HTTP ${putResp.status})`;
+          throw new Error(errText);
+        }
+
+        const putData = await putResp.json();
+        const nowStr = new Date().toLocaleString('ja-JP');
+        syncState.status = 'synced';
+        syncState.lastTime = nowStr;
+        syncState.lastSha = putData.commit?.sha || putData.content?.sha || null;
+        syncState.lastError = null;
+
+        ghConfig.lastTime = syncState.lastTime;
+        ghConfig.lastSha = syncState.lastSha;
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+        updateSyncUI();
+
+        if (!isAuto) showToast('GitHubへ保存 (Push) しました！', 'success');
+      } catch (err) {
+        syncState.status = 'error';
+        syncState.lastError = err.message;
+        updateSyncUI();
+        if (!isAuto) showToast(`Pushエラー: ${err.message}`, 'error');
+      }
+    }
+
+    async function pullFromGithub(isAuto = false) {
+      if (!isGhConfigured()) {
+        if (!isAuto) showToast('先にGitHub接続設定を入力・保存してください', 'error');
+        return;
+      }
+
+      syncState.status = 'syncing';
+      syncState.lastError = null;
+      updateSyncUI();
+
+      const encodedPath = ghConfig.path.split('/').map(encodeURIComponent).join('/');
+      const url = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(ghConfig.branch)}`;
+
+      try {
+        const resp = await fetch(url, { headers: ghHeaders(), cache: 'no-store' });
+        if (resp.status === 404) {
+          throw new Error('GitHub上にまだJSONファイルがありません。先にPushしてください (404)');
+        }
+        if (!resp.ok) {
+          throw new Error(`取得失敗 (HTTP ${resp.status})`);
+        }
+        const fileData = await resp.json();
+        const decodedText = base64ToUtf8(fileData.content || '');
+        const parsed = JSON.parse(decodedText);
+
+        if (!parsed.profile || !Array.isArray(parsed.runs)) {
+          throw new Error('JSONデータの形式が正しくありません');
+        }
+
+        appState = {
+          ...createEmptyState(),
+          profile: { ...createEmptyState().profile, ...parsed.profile },
+          runs: parsed.runs || [],
+          records: parsed.records || [],
+          friends: parsed.friends || []
+        };
+        saveState(false); // Do not trigger Auto Push right after Pull
+        refreshAll();
+
+        const nowStr = new Date().toLocaleString('ja-JP');
+        syncState.status = 'synced';
+        syncState.lastTime = nowStr;
+        syncState.lastSha = fileData.sha || null;
+        syncState.lastError = null;
+
+        ghConfig.lastTime = syncState.lastTime;
+        ghConfig.lastSha = syncState.lastSha;
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+        updateSyncUI();
+
+        showToast(isAuto ? 'GitHubから最新データを自動取得しました' : 'GitHubから最新データを取得しました！', 'success');
+      } catch (err) {
+        syncState.status = 'error';
+        syncState.lastError = err.message;
+        updateSyncUI();
+        if (!isAuto) showToast(`Pullエラー: ${err.message}`, 'error');
+      }
+    }
+
+    function quickSyncAction() {
+      if (!isGhConfigured()) {
+        switchTab('sync');
+        showToast('GitHub連携を設定してください');
+        return;
+      }
+      pushToGithub(false);
+    }
+
+    function confirmClearGithubConfig() {
+      openConfirmModal(
+        'GitHub設定とトークンを削除',
+        'この端末に保存されているGitHubの接続情報とPATを削除します（ローカルのランデータは残ります）。',
+        () => {
+          ghConfig = createEmptyGhConfig();
+          localStorage.removeItem(GH_CONFIG_KEY);
+          syncState = { status: 'unconfigured', lastTime: null, lastSha: null, lastError: null };
+          renderSyncForm();
+          document.getElementById('ghTestResultBox').classList.add('hidden');
+          showToast('GitHub接続設定とトークンを削除しました');
+        }
+      );
+    }
+
+    // =========================================================================
+    // UTILITY FUNCTIONS
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl border max-w-[90vw] text-center transition-all ';
+      if (type === 'error') el.className += 'bg-rose-950/95 text-rose-200 border-rose-500/60';
+      else if (type === 'success') el.className += 'bg-emerald-950/95 text-emerald-200 border-emerald-500/60';
+      else el.className += 'bg-[#171926]/95 text-[#E2C391] border-[#C9A36A]/50';
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+
+    function copyTextToClipboard(text, successMsg = 'コピーしました') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('コピーに失敗しました', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function parseTimeToSec(str) {
+      if (!str || typeof str !== 'string') return null;
+      const clean = str.trim().replace(/["']/g, '');
+      if (!clean || clean === '--') return null;
+      const parts = clean.split(':').map(p => Number(p));
+      if (parts.some(isNaN)) return null;
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 1 && parts[0] > 0) return parts[0];
+      return null;
+    }
+
+    function formatSecToTime(sec) {
+      if (sec == null || isNaN(sec)) return '--:--';
+      const s = Math.round(sec);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      if (h > 0) return `${h}:${pad(m)}:${pad(r)}`;
+      return `${m}:${pad(r)}`;
+    }
+
+    function formatPace(distanceKm, durationSec) {
+      if (!distanceKm || !durationSec) return '--:--';
+      const paceSec = durationSec / distanceKm;
+      const m = Math.floor(paceSec / 60);
+      const s = Math.round(paceSec % 60);
+      if (s === 60) return `${m + 1}:00`;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getRank(score) {
+      if (score >= 95) return { label: 'S+', cls: 'Sp' };
+      if (score >= 90) return { label: 'S', cls: 'S' };
+      if (score >= 80) return { label: 'A', cls: 'A' };
+      if (score >= 70) return { label: 'B', cls: 'B' };
+      if (score >= 60) return { label: 'C', cls: 'C' };
+      if (score >= 50) return { label: 'D', cls: 'D' };
+      if (score >= 40) return { label: 'E', cls: 'E' };
+      if (score >= 30) return { label: 'F', cls: 'F' };
+      return { label: 'G', cls: 'G' };
+    }
+
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function daysBetween(dateStrA, dateStrB) {
+      return (new Date(dateStrB).getTime() - new Date(dateStrA).getTime()) / 86400000;
+    }
+
+    // =========================================================================
+    // RATING ENGINE
+    // =========================================================================
+    function getActiveStandardKey(gender) {
+      return gender === 'female' ? 'female' : 'male';
+    }
+
+    function scoreTimeAgainstPro(distKey, timeSec, stdKey) {
+      if (!timeSec || timeSec <= 0) return null;
+      const proSec = PRO_STANDARDS[stdKey][distKey];
+      if (!proSec) return null;
+      const ratio = proSec / timeSec;
+      return clamp(100 * Math.pow(clamp(ratio, 0.2, 1.05), 1.35), 5, 100);
+    }
+
+    function getRecent1YrBest(distKey, refDateStr = todayISO(), records = appState.records) {
+      const valid = records.filter(r => {
+        if (r.distKey !== distKey) return false;
+        const diff = daysBetween(r.date, refDateStr);
+        return diff >= 0 && diff <= 365;
+      });
+      if (!valid.length) return null;
+      valid.sort((a, b) => a.timeSec - b.timeSec);
+      return valid[0];
+    }
+
+    function evaluateEfficiency(runs) {
+      const eligible = runs.filter(r => r.type !== 'drill' && r.durationSec >= 600 && r.distanceKm > 0);
+      let gctW = 0, gctS = 0, gctC = 0, gctWt = 0;
+      let cadW = 0, cadS = 0, cadC = 0, cadWt = 0;
+      let voW = 0, voS = 0, voWt = 0;
+      const usedIds = new Set();
+
+      for (const r of eligible) {
+        const paceMin = (r.durationSec / 60) / r.distanceKm;
+        const w = r.durationSec / 60;
+
+        if (r.gct && r.gct > 100 && r.gct < 400) {
+          const centerGct = clamp(170 + (paceMin - 3.0) * 25, 160, 275);
+          const diff = Math.abs(r.gct - centerGct);
+          const score = diff <= 15 ? 100 - (diff / 15) * 14 : Math.max(20, 86 - (diff - 15) * 1.6);
+          gctW += r.gct * w; gctC += centerGct * w; gctS += score * w; gctWt += w;
+          usedIds.add(r.id);
+        }
+        if (r.cadence && r.cadence > 120 && r.cadence < 230) {
+          const centerCad = clamp(192 - (paceMin - 3.0) * 6.6, 165, 200);
+          const diff = Math.abs(r.cadence - centerCad);
+          const score = diff <= 10 ? 100 - (diff / 10) * 14 : Math.max(25, 86 - (diff - 10) * 2.2);
+          cadW += r.cadence * w; cadC += centerCad * w; cadS += score * w; cadWt += w;
+          usedIds.add(r.id);
+        }
+        if (r.vo && r.vo > 3 && r.vo < 18) {
+          const diff = Math.abs(r.vo - 7.5);
+          const score = diff <= 1.2 ? 100 - (diff / 1.2) * 12 : Math.max(25, 88 - (diff - 1.2) * 12);
+          voW += r.vo * w; voS += score * w; voWt += w;
+          usedIds.add(r.id);
+        }
+      }
+
+      const gctAvg = gctWt > 0 ? gctW / gctWt : null;
+      const gctCenter = gctWt > 0 ? gctC / gctWt : null;
+      const gctScore = gctWt > 0 ? gctS / gctWt : null;
+
+      const cadAvg = cadWt > 0 ? cadW / cadWt : null;
+      const cadCenter = cadWt > 0 ? cadC / cadWt : null;
+      const cadScore = cadWt > 0 ? cadS / cadWt : null;
+
+      const voAvg = voWt > 0 ? voW / voWt : null;
+      const voScore = voWt > 0 ? voS / voWt : null;
+
+      let totalW = 0, totalS = 0;
+      if (gctScore !== null) { totalS += gctScore * 0.55; totalW += 0.55; }
+      if (cadScore !== null) { totalS += cadScore * 0.30; totalW += 0.30; }
+      if (voScore !== null) { totalS += voScore * 0.15; totalW += 0.15; }
+
+      function devLabel(avg, center, type) {
+        if (avg === null || center === null) return '未計測';
+        const d = avg - center;
+        if (type === 'gct') return Math.abs(d) <= 8 ? '適正' : d > 15 ? '長め' : d > 8 ? 'やや長め' : d < -15 ? '短め' : 'やや短め';
+        if (type === 'cad') return Math.abs(d) <= 5 ? '適正' : d > 10 ? '高め' : d > 5 ? 'やや高め' : d < -10 ? '低め' : 'やや低め';
+        return Math.abs(d) <= 1.2 ? '適正' : d > 0 ? '大きめ' : '小さめ';
+      }
+
+      return {
+        score: totalW > 0 ? Math.round(clamp(totalS / totalW, 10, 100)) : 45,
+        sampleCount: usedIds.size,
+        gct: { avg: gctAvg, center: gctCenter, score: gctScore, label: devLabel(gctAvg, gctCenter, 'gct') },
+        cadence: { avg: cadAvg, center: cadCenter, score: cadScore, label: devLabel(cadAvg, cadCenter, 'cad') },
+        vo: { avg: voAvg, center: 7.5, score: voScore, label: devLabel(voAvg, 7.5, 'vo') }
+      };
+    }
+
+    function evaluateSpecialAbilities(runs, refDateStr = todayISO()) {
+      const recent28 = runs.filter(r => {
+        const d = daysBetween(r.dateTime.slice(0, 10), refDateStr);
+        return d >= 0 && d <= 28;
+      }).sort((a, b) => a.dateTime.localeCompare(b.dateTime));
+
+      const uniqueDays = [...new Set(recent28.map(r => r.dateTime.slice(0, 10)))];
+      if (uniqueDays.length < 4) {
+        return { badge: null, evidence: `直近28日の走行日数: ${uniqueDays.length}日（判定には4日以上のデータが必要）` };
+      }
+
+      const intervals = [];
+      for (let i = 1; i < uniqueDays.length; i++) intervals.push(daysBetween(uniqueDays[i - 1], uniqueDays[i]));
+      const meanInt = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+      const cvInt = meanInt > 0 ? Math.sqrt(intervals.reduce((a, b) => a + (b - meanInt) ** 2, 0) / intervals.length) / meanInt : 1;
+
+      const hrRuns = recent28.filter(r => r.avgHr && r.avgHr > 90 && r.distanceKm > 1 && r.durationSec > 300);
+      let cvHrPace = null;
+      if (hrRuns.length >= 3) {
+        const ratios = hrRuns.map(r => ((r.distanceKm * 1000) / (r.durationSec / 60)) / r.avgHr);
+        const meanR = ratios.reduce((a, b) => a + b, 0) / ratios.length;
+        cvHrPace = meanR > 0 ? Math.sqrt(ratios.reduce((a, b) => a + (b - meanR) ** 2, 0) / ratios.length) / meanR : 0;
+      }
+
+      const hrText = cvHrPace !== null ? `心拍/ペース変動: ${(cvHrPace * 100).toFixed(1)}%` : '心拍データ不足';
+      const evidence = `直近28日走行: ${uniqueDays.length}日 / 間隔ばらつき(CV): ${cvInt.toFixed(2)} / ${hrText}`;
+
+      if (cvInt <= 0.55 && (cvHrPace === null || cvHrPace <= 0.085)) {
+        return { badge: 'stable', label: '調子安定', type: 'blue', evidence };
+      }
+      if (cvInt >= 0.90 || (cvHrPace !== null && cvHrPace >= 0.14)) {
+        return { badge: 'inconsistent', label: 'ムラっ気', type: 'red', evidence };
+      }
+      return { badge: null, evidence: evidence + '（標準範囲のため特殊能力なし）' };
+    }
+
+    function calculateRating(refDateStr = todayISO(), subsetRuns = appState.runs, subsetRecords = appState.records) {
+      const prof = appState.profile;
+      const stdKey = getActiveStandardKey(prof.gender);
+      const recent28 = subsetRuns.filter(r => {
+        const d = daysBetween(r.dateTime.slice(0, 10), refDateStr);
+        return d >= 0 && d <= 28;
+      });
+      const vol28Km = recent28.reduce((s, r) => s + r.distanceKm, 0);
+
+      function getDistScore(distKey) {
+        const rec1y = getRecent1YrBest(distKey, refDateStr, subsetRecords);
+        const s1y = rec1y ? scoreTimeAgainstPro(distKey, rec1y.timeSec, stdKey) : null;
+        const pb = prof.lifetimePBs?.[distKey];
+        const sPb = pb && pb.timeSec ? scoreTimeAgainstPro(distKey, pb.timeSec, stdKey) * 0.85 : null;
+        if (s1y !== null && sPb !== null) return Math.max(s1y, s1y * 0.85 + sPb * 0.15);
+        return s1y ?? sPb ?? null;
+      }
+
+      let trainingPaceScore = 30;
+      if (recent28.length > 0) {
+        const bestRun = [...recent28].sort((a, b) => (a.durationSec / a.distanceKm) - (b.durationSec / b.distanceKm))[0];
+        trainingPaceScore = scoreTimeAgainstPro('5000m', (bestRun.durationSec / bestRun.distanceKm) * 5 * 1.03, stdKey) || 30;
+      }
+
+      const speedScores = ['1km', '1500m', '3000m', '5000m'].map(getDistScore).filter(v => v !== null);
+      const fastCount = recent28.filter(r => r.type === 'workout' || r.type === 'race').length;
+      const speed = Math.round(clamp((speedScores.length ? Math.max(...speedScores) : trainingPaceScore) + Math.min(3, fastCount * 0.8), 10, 100));
+
+      const cardioScores = ['3000m', '5000m', '10000m'].map(getDistScore).filter(v => v !== null);
+      let cardioBase = cardioScores.length ? Math.max(...cardioScores) : trainingPaceScore;
+      if (prof.vo2max) {
+        const vo2Score = clamp((prof.vo2max / (stdKey === 'female' ? 74 : 84)) * 100, 15, 100);
+        cardioBase = cardioScores.length ? cardioBase * 0.65 + vo2Score * 0.35 : vo2Score;
+      }
+      const cardio = Math.round(clamp(cardioBase, 10, 100));
+
+      const endScores = ['10000m', 'half', 'full'].map(getDistScore).filter(v => v !== null);
+      const endurance = Math.round(clamp((endScores.length ? Math.max(...endScores) : trainingPaceScore * 0.88) + clamp((vol28Km / 200) * 6 - 1.5, -3, 6), 10, 100));
+
+      let recSum = 0, recCnt = 0;
+      if (prof.rhr) { recSum += clamp(100 - (prof.rhr - 38) * 1.5, 25, 98); recCnt++; }
+      if (prof.hrv) { recSum += clamp(35 + (prof.hrv - 30) * 0.8, 25, 98); recCnt++; }
+      if (prof.sleepScore) { recSum += clamp(prof.sleepScore, 20, 98); recCnt++; }
+      if (prof.injuryFreeYears !== null && prof.injuryFreeYears !== '') { recSum += clamp(45 + Number(prof.injuryFreeYears) * 12, 35, 95); recCnt++; }
+      const recovery = Math.round(clamp(recCnt > 0 ? recSum / recCnt : 50, 15, 100));
+
+      const eff = evaluateEfficiency(subsetRuns);
+      const efficiency = eff.score;
+
+      const raceDates = [
+        ...subsetRuns.filter(r => r.type === 'race').map(r => r.dateTime.slice(0, 10)),
+        ...subsetRecords.filter(r => r.type === 'official').map(r => r.date)
+      ];
+      const uniqueRaceDates = [...new Set(raceDates)].sort().reverse();
+      const raceCount = uniqueRaceDates.length;
+      const bestAllDist = ['1500m', '3000m', '5000m', '10000m', 'half', 'full'].map(getDistScore).filter(v => v !== null);
+      const raceBase = bestAllDist.length ? (bestAllDist.reduce((a, b) => a + b, 0) / bestAllDist.length) : trainingPaceScore * 0.85;
+      const raceCraft = Math.round(clamp(raceBase + Math.min(6, raceCount * 1.5) - (raceCount === 0 ? 10 : 0), 10, 100));
+
+      const overall = Math.round(speed * 0.20 + cardio * 0.20 + endurance * 0.20 + efficiency * 0.15 + recovery * 0.12 + raceCraft * 0.13);
+
+      const aptKeys = ['1500m', '3000m', '5000m', '10000m', 'half', 'full'];
+      const rawApts = {};
+      let maxRecorded = 0, hasAnyRec = false;
+      for (const k of aptKeys) {
+        const s = getDistScore(k);
+        if (s !== null) {
+          rawApts[k] = { score: s, estimated: false };
+          hasAnyRec = true;
+          if (s > maxRecorded) maxRecorded = s;
+        } else {
+          rawApts[k] = { score: null, estimated: true };
+        }
+      }
+
+      const aptitudes = {};
+      let bestKey = null, bestVal = -1;
+      for (const k of aptKeys) {
+        let val;
+        if (!rawApts[k].estimated) val = rawApts[k].score;
+        else {
+          const endW = aptKeys.indexOf(k) / (aptKeys.length - 1);
+          const est = speed * (1 - endW) + endurance * endW;
+          val = hasAnyRec ? Math.min(est * 0.96, maxRecorded) : est * 0.9;
+        }
+        val = Math.round(clamp(val, 5, 99.9) * 10) / 10;
+        aptitudes[k] = { score: val, estimated: rawApts[k].estimated, isMain: false };
+        if (val > bestVal) { bestVal = val; bestKey = k; }
+      }
+      if (bestKey) aptitudes[bestKey].isMain = true;
+
+      const special = evaluateSpecialAbilities(subsetRuns, refDateStr);
+      let condition = '普通';
+      if (recent28.length >= 10 && recovery >= 80) condition = '絶好調';
+      else if (recent28.length >= 6 && recovery >= 70) condition = '好調';
+      else if (recent28.length <= 2) condition = '調整不足';
+      else if (recovery < 45) condition = '疲労気味';
+
+      let injuryRisk = '低';
+      if (prof.notes && prof.notes.trim().length > 0) injuryRisk = '注意（申告あり）';
+      else if (vol28Km > 280 && recovery < 55) injuryRisk = '高';
+      else if (vol28Km > 180 && prof.injuryFreeYears !== null && Number(prof.injuryFreeYears) < 1) injuryRisk = '中';
+
+      return {
+        overall, rank: getRank(overall),
+        abilities: { speed, cardio, endurance, recovery, efficiency, raceCraft },
+        efficiencyDetail: eff,
+        raceBasis: { count: raceCount, dates: uniqueRaceDates.slice(0, 5), isReference: raceCount < 3 },
+        aptitudes, special, condition, injuryRisk, stdKey, updatedAt: todayISO()
+      };
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function refreshAll() {
+      currentRating = calculateRating();
+      renderPlayerCard();
+      renderGrowthChart();
+      renderRecordsLedger();
+      renderRunsList();
+      renderProfileForm();
+      renderRankingSection();
+      renderSyncForm();
+    }
+
+    function renderPlayerCard() {
+      const r = currentRating;
+      const p = appState.profile;
+
+      document.getElementById('cardName').textContent = p.name || '未設定ランナー';
+      document.getElementById('cardOverallScore').textContent = r.overall;
+      const ovRankEl = document.getElementById('cardOverallRank');
+      ovRankEl.textContent = r.rank.label;
+      ovRankEl.className = `text-2xl font-black text-rank-${r.rank.cls}`;
+
+      const stdLabel = p.gender === 'female' ? '女子プロ基準' : p.gender === 'male' ? '男子プロ基準' : '男子プロ基準（性別未選択）';
+      const ageLabel = p.age ? `${p.age}歳` : '年齢補正なし';
+      document.getElementById('cardMeta').innerHTML = `<span>使用基準: <strong class="text-slate-200">${stdLabel}</strong></span><span>${ageLabel}</span>`;
+      document.getElementById('cardConditionBadge').textContent = `調子: ${r.condition}`;
+
+      const injEl = document.getElementById('cardInjuryBadge');
+      injEl.textContent = `ケガリスク: ${r.injuryRisk}`;
+      injEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md border ' + (
+        r.injuryRisk === '低' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' :
+        r.injuryRisk === '高' ? 'bg-rose-500/15 text-rose-300 border-rose-500/30' :
+        'bg-amber-500/15 text-amber-300 border-amber-500/30'
+      );
+      document.getElementById('cardUpdated').textContent = `査定更新: ${r.updatedAt}`;
+
+      const abDefs = [
+        { key: 'speed', label: 'スピード' }, { key: 'cardio', label: '心肺' },
+        { key: 'endurance', label: '持久力' }, { key: 'recovery', label: '回復力' },
+        { key: 'efficiency', label: '効率' }, { key: 'raceCraft', label: 'レース巧者' }
+      ];
+      document.getElementById('abilityList').innerHTML = abDefs.map(a => {
+        const val = r.abilities[a.key];
+        const rk = getRank(val);
+        return `
+          <div class="flex items-center gap-2">
+            <span class="w-20 text-xs font-bold text-slate-300 shrink-0">${a.label}</span>
+            <span class="w-7 h-6 rounded-md rank-${rk.cls} text-[11px] font-black flex items-center justify-center shrink-0">${rk.label}</span>
+            <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full rank-${rk.cls}" style="width:${val}%"></div>
+            </div>
+            <span class="w-7 text-right text-xs font-extrabold text-white">${val}</span>
+          </div>
+        `;
+      }).join('');
+
+      renderRadarChart(abDefs.map(a => ({ label: a.label, value: r.abilities[a.key] })));
+
+      const rb = r.raceBasis;
+      const datesStr = rb.dates.length ? `（${rb.dates.slice(0, 3).join(', ')}${rb.count > 3 ? ' 他' : ''}）` : '';
+      document.getElementById('raceCraftNote').innerHTML = `
+        <span>レース巧者根拠: <strong class="text-slate-200">${rb.count}件</strong> ${datesStr}</span>
+        ${rb.isReference ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">参考値（3件未満）</span>' : '<span class="text-emerald-400 font-semibold text-[10px]">根拠十分</span>'}
+      `;
+
+      const spBox = document.getElementById('specialAbilitiesBox');
+      spBox.innerHTML = r.special.badge
+        ? `<span class="${r.special.type === 'blue' ? 'tokuno-blue' : 'tokuno-red'} text-xs font-black px-3.5 py-1 rounded-md tracking-wide">${r.special.label}</span>`
+        : `<span class="tokuno-neutral text-xs font-bold px-3 py-1 rounded-md">特殊能力なし</span>`;
+      document.getElementById('specialAbilitiesEvidence').textContent = r.special.evidence;
+
+      const eff = r.efficiencyDetail;
+      document.getElementById('effSampleCount').textContent = `対象ラン: ${eff.sampleCount}件`;
+      document.getElementById('efficiencyBreakdown').innerHTML = [
+        { title: '接地時間', score: eff.gct.score !== null ? Math.round(eff.gct.score) : '--', avg: eff.gct.avg !== null ? `${Math.round(eff.gct.avg)}ms` : '未計測', center: eff.gct.center !== null ? `中心 ${Math.round(eff.gct.center)}ms` : '-', label: eff.gct.label },
+        { title: 'ピッチ', score: eff.cadence.score !== null ? Math.round(eff.cadence.score) : '--', avg: eff.cadence.avg !== null ? `${Math.round(eff.cadence.avg)}spm` : '未計測', center: eff.cadence.center !== null ? `中心 ${Math.round(eff.cadence.center)}spm` : '-', label: eff.cadence.label },
+        { title: '上下動', score: eff.vo.score !== null ? Math.round(eff.vo.score) : '--', avg: eff.vo.avg !== null ? `${eff.vo.avg.toFixed(1)}cm` : '未計測', center: '目安 7.5cm', label: eff.vo.label }
+      ].map(item => `
+        <div class="bg-[#171926] rounded-lg p-2 border border-slate-800">
+          <div class="text-[10px] text-slate-400 font-semibold">${item.title}</div>
+          <div class="text-sm font-black text-white mt-0.5">${item.score}<span class="text-[10px] font-normal text-slate-400">点</span></div>
+          <div class="text-[10px] text-[#E2C391] font-bold">${item.avg}</div>
+          <div class="text-[9px] text-slate-400">${item.center}</div>
+          <div class="mt-1 text-[10px] font-bold ${item.label === '適正' ? 'text-emerald-400' : item.label === '未計測' ? 'text-slate-500' : 'text-amber-300'}">${item.label}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('distanceAptitudeGrid').innerHTML = DISTANCES.filter(d => d.inAptitude).map(d => {
+        const a = r.aptitudes[d.key];
+        const rk = getRank(a.score);
+        return `
+          <div class="relative rounded-xl p-2.5 border ${a.isMain ? 'bg-[#C9A36A]/15 border-[#C9A36A]/70' : 'bg-[#0E0F1A]/70 border-slate-800'}">
+            ${a.isMain ? '<span class="absolute -top-2 right-1.5 text-[9px] font-black px-1.5 py-0.5 rounded bg-[#C9A36A] text-[#0E0F1A]">主適性</span>' : ''}
+            <div class="text-[11px] font-bold text-slate-300">${d.label}</div>
+            <div class="flex items-baseline gap-1 mt-0.5">
+              <span class="text-base font-black text-rank-${rk.cls}">${rk.label}</span>
+              <span class="text-sm font-extrabold text-white">${a.score.toFixed(1)}</span>
+            </div>
+            <div class="text-[9px] ${a.estimated ? 'text-amber-400' : 'text-emerald-400'} font-semibold">${a.estimated ? '推定' : '記録あり'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRadarChart(items) {
+      const size = 220, cx = 110, cy = 110, rMax = 76, n = items.length;
+      const angle = i => (Math.PI * 2 * i) / n - Math.PI / 2;
+      let gridSvg = '', axesSvg = '', labelsSvg = '';
+      for (const lv of [0.25, 0.5, 0.75, 1.0]) {
+        const pts = items.map((_, i) => `${(cx + Math.cos(angle(i)) * rMax * lv).toFixed(1)},${(cy + Math.sin(angle(i)) * rMax * lv).toFixed(1)}`).join(' ');
+        gridSvg += `<polygon points="${pts}" fill="none" stroke="#2D3248" stroke-width="1" />`;
+      }
+      const dataPts = items.map((item, i) => {
+        axesSvg += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(angle(i)) * rMax).toFixed(1)}" y2="${(cy + Math.sin(angle(i)) * rMax).toFixed(1)}" stroke="#2D3248" stroke-width="1" />`;
+        labelsSvg += `<text x="${(cx + Math.cos(angle(i)) * (rMax + 20)).toFixed(1)}" y="${(cy + Math.sin(angle(i)) * (rMax + 17)).toFixed(1)}" fill="#cbd5e1" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="middle">${item.label}</text>`;
+        const vr = rMax * (item.value / 100);
+        return `${(cx + Math.cos(angle(i)) * vr).toFixed(1)},${(cy + Math.sin(angle(i)) * vr).toFixed(1)}`;
+      }).join(' ');
+      document.getElementById('radarChartContainer').innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" class="w-full h-full">
+          ${gridSvg}${axesSvg}
+          <polygon points="${dataPts}" fill="rgba(201, 163, 106, 0.28)" stroke="#C9A36A" stroke-width="2" />
+          ${labelsSvg}
+        </svg>
+      `;
+    }
+
+    function setGrowthPeriod(p) {
+      growthPeriod = p;
+      document.querySelectorAll('.growth-period-btn').forEach(btn => {
+        btn.className = btn.dataset.period === p
+          ? 'growth-period-btn px-2 py-1 rounded-md bg-[#C9A36A] text-[#0E0F1A]'
+          : 'growth-period-btn px-2 py-1 rounded-md text-slate-400';
+      });
+      renderGrowthChart();
+    }
+
+    function renderGrowthChart() {
+      const container = document.getElementById('growthChartContainer');
+      if (!appState.runs.length && !appState.records.length) {
+        container.innerHTML = '<span class="text-xs text-slate-500">ランを登録すると推移グラフが表示されます</span>';
+        return;
+      }
+      const today = new Date(todayISO());
+      let daysBack = growthPeriod === '1m' ? 30 : growthPeriod === '6m' ? 180 : 90;
+      if (growthPeriod === 'all') {
+        const allDates = [...appState.runs.map(r => r.dateTime.slice(0, 10)), ...appState.records.map(r => r.date)].sort();
+        const oldest = allDates.length ? new Date(allDates[0]) : today;
+        daysBack = Math.max(30, Math.ceil((today - oldest) / 86400000) + 7);
+      }
+
+      const points = [];
+      for (let d = daysBack; d >= 0; d -= 7) {
+        const dt = new Date(today.getTime() - d * 86400000);
+        const iso = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+        const subRuns = appState.runs.filter(r => r.dateTime.slice(0, 10) <= iso);
+        const subRecs = appState.records.filter(r => r.date <= iso);
+        if (!subRuns.length && !subRecs.length) continue;
+        points.push({ date: iso, score: calculateRating(iso, subRuns, subRecs).overall });
+      }
+      if (!points.length) points.push({ date: todayISO(), score: currentRating.overall });
+
+      const w = 480, h = 160, padL = 32, padR = 16, padT = 16, padB = 26;
+      const scores = points.map(p => p.score);
+      const minS = Math.max(0, Math.min(...scores) - 10);
+      const maxS = Math.min(100, Math.max(...scores) + 10);
+      const spanS = Math.max(10, maxS - minS);
+      const xPos = i => points.length === 1 ? (padL + w - padR) / 2 : padL + (i / (points.length - 1)) * (w - padL - padR);
+      const yPos = s => h - padB - ((s - minS) / spanS) * (h - padT - padB);
+
+      const polyPts = points.map((p, i) => `${xPos(i).toFixed(1)},${yPos(p.score).toFixed(1)}`).join(' ');
+      const circles = points.map((p, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(p.score).toFixed(1)}" r="3.5" fill="#E2C391" stroke="#0E0F1A" stroke-width="1.5" />`).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
+          <line x1="${padL}" y1="${padT}" x2="${w-padR}" y2="${padT}" stroke="#242838" stroke-dasharray="3 3" />
+          <line x1="${padL}" y1="${h-padB}" x2="${w-padR}" y2="${h-padB}" stroke="#33384D" />
+          <text x="6" y="${padT + 4}" fill="#64748b" font-size="10">${Math.round(maxS)}</text>
+          <text x="6" y="${h - padB}" fill="#64748b" font-size="10">${Math.round(minS)}</text>
+          <polyline points="${polyPts}" fill="none" stroke="#C9A36A" stroke-width="2.5" stroke-linejoin="round" />
+          ${circles}
+          <text x="${padL}" y="${h - 6}" fill="#94a3b8" font-size="10">${points[0].date.slice(5)}</text>
+          <text x="${w - padR}" y="${h - 6}" fill="#94a3b8" font-size="10" text-anchor="end">${points[points.length - 1].date.slice(5)}</text>
+        </svg>
+      `;
+    }
+
+    function renderRecordsLedger() {
+      document.getElementById('recordsLedgerList').innerHTML = DISTANCES.map(d => {
+        const list = appState.records.filter(r => r.distKey === d.key).sort((a, b) => a.timeSec - b.timeSec);
+        const recentBest = getRecent1YrBest(d.key);
+        const expanded = !!expandedLedgerKeys[d.key];
+        const visible = expanded ? list : list.slice(0, 2);
+        return `
+          <div class="bg-[#0E0F1A]/75 rounded-xl p-3 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-white">${d.label}</span>
+              <span class="text-[11px] font-bold ${recentBest ? 'text-[#E2C391]' : 'text-slate-500'}">直近1年ベスト: ${recentBest ? formatSecToTime(recentBest.timeSec) : 'なし'}</span>
+            </div>
+            ${visible.length === 0 ? '<div class="text-[11px] text-slate-500">記録なし</div>' : `
+              <div class="space-y-1.5">
+                ${visible.map((rec, idx) => `
+                  <div class="flex items-center justify-between text-xs bg-bgCard rounded-lg px-2.5 py-1.5 border border-slate-800/80">
+                    <div class="flex items-center gap-2">
+                      <span class="text-[10px] font-bold text-slate-400">#${idx + 1}</span>
+                      <span class="font-extrabold text-white">${formatSecToTime(rec.timeSec)}</span>
+                      <span class="text-[10px] text-slate-400">${rec.date}</span>
+                      <span class="text-[9px] px-1.5 py-0.5 rounded ${rec.type === 'official' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${rec.type === 'official' ? '公式' : '通過ベスト'}</span>
+                    </div>
+                    <button onclick="deleteRecord('${rec.id}')" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+            ${list.length > 2 ? `<button onclick="toggleLedgerExpand('${d.key}')" class="text-[11px] text-[#E2C391] font-semibold">${expanded ? '折りたたむ' : `他 ${list.length - 2} 件を表示`}</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleLedgerExpand(key) { expandedLedgerKeys[key] = !expandedLedgerKeys[key]; renderRecordsLedger(); }
+
+    function renderRunsList() {
+      const sorted = [...appState.runs].sort((a, b) => b.dateTime.localeCompare(a.dateTime));
+      document.getElementById('runsCountLabel').textContent = `全 ${sorted.length} 件`;
+      const toggleBtn = document.getElementById('toggleAllRunsBtn');
+      if (sorted.length > 5) {
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.textContent = showAllRuns ? '直近5件に折りたたむ' : `すべて表示（全${sorted.length}件）`;
+      } else toggleBtn.classList.add('hidden');
+
+      const visible = showAllRuns ? sorted : sorted.slice(0, 5);
+      const container = document.getElementById('runsListContainer');
+      if (!visible.length) {
+        container.innerHTML = '<div class="text-xs text-slate-500 text-center py-4">まだランが登録されていません</div>';
+        return;
+      }
+      const typeLabel = { jog: 'ジョグ', workout: 'ポイント', race: 'レース', drill: 'ドリル' };
+      container.innerHTML = visible.map(r => `
+        <div class="bg-[#0E0F1A]/75 rounded-xl p-3 border border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-300">${r.dateTime.replace('T', ' ').slice(0, 16)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-bgElevated text-[#E2C391] font-semibold">${typeLabel[r.type] || 'ラン'}</span>
+            </div>
+            <div class="text-sm font-extrabold text-white">
+              ${r.distanceKm.toFixed(2)} km <span class="text-slate-400 font-normal text-xs">/</span> ${formatSecToTime(r.durationSec)}
+              <span class="text-xs font-bold text-[#E2C391] ml-1">(${formatPace(r.distanceKm, r.durationSec)}/km)</span>
+            </div>
+            <div class="text-[10px] text-slate-400 flex flex-wrap gap-x-2.5">
+              ${r.avgHr ? `<span>心拍:${r.avgHr}</span>` : ''}
+              ${r.cadence ? `<span>ピッチ:${r.cadence}</span>` : ''}
+              ${r.gct ? `<span>接地:${r.gct}ms</span>` : ''}
+              ${r.vo ? `<span>上下動:${r.vo}cm</span>` : ''}
+            </div>
+          </div>
+          <button onclick="deleteRun('${r.id}')" class="text-slate-500 hover:text-rose-400 p-2 text-sm shrink-0">🗑</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleShowAllRuns() { showAllRuns = !showAllRuns; renderRunsList(); }
+
+    function renderProfileForm() {
+      const p = appState.profile;
+      document.getElementById('profName').value = p.name || '';
+      document.getElementById('profGender').value = p.gender || '';
+      document.getElementById('profAge').value = p.age ?? '';
+      document.getElementById('profVo2').value = p.vo2max ?? '';
+      document.getElementById('profRhr').value = p.rhr ?? '';
+      document.getElementById('profHrv').value = p.hrv ?? '';
+      document.getElementById('profSleep').value = p.sleepScore ?? '';
+      document.getElementById('profInjuryFree').value = p.injuryFreeYears ?? '';
+      document.getElementById('profNotes').value = p.notes || '';
+
+      document.getElementById('lifetimePbInputs').innerHTML = DISTANCES.map(d => {
+        const pb = p.lifetimePBs?.[d.key] || {};
+        return `
+          <div class="grid grid-cols-12 gap-2 items-center bg-[#0E0F1A]/70 p-2 rounded-xl border border-slate-800">
+            <span class="col-span-3 text-xs font-bold text-slate-300">${d.label}</span>
+            <input type="text" id="pbTime_${d.key}" value="${pb.timeSec ? formatSecToTime(pb.timeSec) : ''}" placeholder="mm:ss" class="col-span-4 bg-bgElevated border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+            <input type="date" id="pbDate_${d.key}" value="${pb.unknownDate ? '' : (pb.date || '')}" ${pb.unknownDate ? 'disabled' : ''} class="col-span-3 bg-bgElevated border border-slate-700 rounded-lg px-1.5 py-1.5 text-[11px] text-white disabled:opacity-40">
+            <label class="col-span-2 flex items-center gap-1 text-[10px] text-slate-400 cursor-pointer">
+              <input type="checkbox" id="pbUnk_${d.key}" ${pb.unknownDate ? 'checked' : ''} onchange="document.getElementById('pbDate_${d.key}').disabled=this.checked" class="accent-[#C9A36A]">
+              不明
+            </label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRankingSection() {
+      const payload = {
+        name: appState.profile.name || '未設定ランナー',
+        overall: currentRating.overall,
+        abilities: currentRating.abilities,
+        aptitudes: Object.fromEntries(Object.entries(currentRating.aptitudes).map(([k, v]) => [k, v.score])),
+        updatedAt: currentRating.updatedAt
+      };
+      document.getElementById('myStatusCodeBox').value = 'RS1:' + utf8ToBase64(JSON.stringify(payload));
+      renderRankingTable();
+    }
+
+    function renderRankingTable() {
+      const sortKey = document.getElementById('rankingSortKey').value;
+      const me = { id: '__me__', isMe: true, name: (appState.profile.name || '自分') + ' (自分)', overall: currentRating.overall, abilities: currentRating.abilities };
+      const all = [me, ...appState.friends].sort((a, b) => {
+        const va = sortKey === 'overall' ? a.overall : (a.abilities?.[sortKey] || 0);
+        const vb = sortKey === 'overall' ? b.overall : (b.abilities?.[sortKey] || 0);
+        return vb - va;
+      });
+      document.getElementById('rankingTableContainer').innerHTML = all.map((entry, idx) => {
+        const val = sortKey === 'overall' ? entry.overall : (entry.abilities?.[sortKey] || 0);
+        const rk = getRank(val);
+        return `
+          <div class="flex items-center justify-between p-3 rounded-xl border ${entry.isMe ? 'bg-[#C9A36A]/15 border-[#C9A36A]/50' : 'bg-[#0E0F1A]/75 border-slate-800'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 text-center font-black text-sm ${idx === 0 ? 'text-[#E2C391]' : 'text-slate-400'}">${idx + 1}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${entry.name}</div>
+                <div class="text-[10px] text-slate-400">ス:${entry.abilities.speed} 心:${entry.abilities.cardio} 持:${entry.abilities.endurance} 効:${entry.abilities.efficiency}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="w-7 h-6 rounded-md rank-${rk.cls} text-[11px] font-black flex items-center justify-center">${rk.label}</span>
+              <span class="text-base font-black text-white w-7 text-right">${val}</span>
+              ${entry.isMe ? '' : `<button onclick="deleteFriend('${entry.id}')" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // USER ACTIONS & VALIDATION
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.dataset.tab === tabId) { b.classList.remove('text-slate-400'); b.classList.add('text-[#E2C391]'); }
+        else { b.classList.remove('text-[#E2C391]'); b.classList.add('text-slate-400'); }
+      });
+      if (tabId === 'card' || tabId === 'profile') refreshAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateRun(run) {
+      const runDay = run.dateTime.slice(0, 10);
+      if (!runDay || runDay > todayISO()) return '未来の日付のランは取り込めません';
+      if (!run.distanceKm || run.distanceKm <= 0 || run.distanceKm > 300) return '距離が現実的な範囲外です';
+      if (!run.durationSec || run.durationSec <= 0) return '時間が不正です';
+      const paceMin = (run.durationSec / 60) / run.distanceKm;
+      if (paceMin < 2.0 || paceMin > 15.0) return `ペースが非現実的です（${formatPace(run.distanceKm, run.durationSec)}/km）`;
+      const isDup = appState.runs.some(ex =>
+        ex.dateTime.slice(0, 16) === run.dateTime.slice(0, 16) &&
+        Math.abs(ex.distanceKm - run.distanceKm) < 0.05 &&
+        Math.abs(ex.durationSec - run.durationSec) < 5
+      );
+      if (isDup) return '重複するランのためスキップしました';
+      return null;
+    }
+
+    function submitManualRun(e) {
+      e.preventDefault();
+      const date = document.getElementById('runDate').value;
+      const run = {
+        id: 'run_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        dateTime: `${date}T${document.getElementById('runTime').value || '07:00'}`,
+        distanceKm: parseFloat(document.getElementById('runDistance').value),
+        durationSec: parseTimeToSec(document.getElementById('runDuration').value),
+        type: document.getElementById('runType').value,
+        avgHr: parseInt(document.getElementById('runAvgHr').value) || null,
+        cadence: parseInt(document.getElementById('runCadence').value) || null,
+        gct: parseInt(document.getElementById('runGct').value) || null,
+        vo: parseFloat(document.getElementById('runVo').value) || null,
+        stride: parseInt(document.getElementById('runStride').value) || null,
+        source: 'manual'
+      };
+      const err = validateRun(run);
+      if (err) { showToast(err, 'error'); return; }
+      appState.runs.push(run);
+
+      if (document.getElementById('runAlsoRecord').checked) {
+        const matched = DISTANCES.find(d => Math.abs(run.distanceKm * 1000 - d.meters) / d.meters < 0.03);
+        if (matched) {
+          appState.records.push({ id: 'rec_' + Date.now(), distKey: matched.key, timeSec: run.durationSec, date, type: run.type === 'race' ? 'official' : 'split' });
+        }
+      }
+      saveState();
+      refreshAll();
+      document.getElementById('manualRunForm').reset();
+      document.getElementById('runDate').value = todayISO();
+      showToast('ランを登録し査定を更新しました！', 'success');
+    }
+
+    function deleteRun(id) {
+      appState.runs = appState.runs.filter(r => r.id !== id);
+      saveState(); refreshAll(); showToast('ランを削除しました');
+    }
+
+    function toggleAddRecordForm() {
+      const f = document.getElementById('addRecordForm');
+      f.classList.toggle('hidden');
+      if (!f.classList.contains('hidden')) document.getElementById('recDate').value = todayISO();
+    }
+
+    function submitRecord(e) {
+      e.preventDefault();
+      const timeSec = parseTimeToSec(document.getElementById('recTime').value);
+      const date = document.getElementById('recDate').value;
+      if (!timeSec || date > todayISO()) { showToast('タイムまたは日付が不正です', 'error'); return; }
+      appState.records.push({ id: 'rec_' + Date.now(), distKey: document.getElementById('recDist').value, timeSec, date, type: document.getElementById('recType').value });
+      saveState(); refreshAll(); toggleAddRecordForm(); showToast('記録台帳に追加しました', 'success');
+    }
+
+    function deleteRecord(id) {
+      appState.records = appState.records.filter(r => r.id !== id);
+      saveState(); refreshAll(); showToast('記録を削除しました');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      const p = appState.profile;
+      p.name = document.getElementById('profName').value.trim();
+      p.gender = document.getElementById('profGender').value;
+      p.age = document.getElementById('profAge').value ? parseInt(document.getElementById('profAge').value) : null;
+      p.vo2max = document.getElementById('profVo2').value ? parseFloat(document.getElementById('profVo2').value) : null;
+      p.rhr = document.getElementById('profRhr').value ? parseInt(document.getElementById('profRhr').value) : null;
+      p.hrv = document.getElementById('profHrv').value ? parseInt(document.getElementById('profHrv').value) : null;
+      p.sleepScore = document.getElementById('profSleep').value ? parseInt(document.getElementById('profSleep').value) : null;
+      p.injuryFreeYears = document.getElementById('profInjuryFree').value !== '' ? parseFloat(document.getElementById('profInjuryFree').value) : null;
+      p.notes = document.getElementById('profNotes').value.trim();
+
+      p.lifetimePBs = {};
+      for (const d of DISTANCES) {
+        const tSec = parseTimeToSec(document.getElementById(`pbTime_${d.key}`).value);
+        if (tSec) {
+          const unk = document.getElementById(`pbUnk_${d.key}`).checked;
+          const dt = unk ? null : (document.getElementById(`pbDate_${d.key}`).value || null);
+          p.lifetimePBs[d.key] = { timeSec: tSec, date: dt, unknownDate: unk || !dt };
+        }
+      }
+      saveState(); refreshAll(); showToast('基礎データを保存し再査定しました', 'success');
+    }
+
+    // =========================================================================
+    // FILE IMPORT PARSERS (TCX / GPX / CSV)
+    // =========================================================================
+    async function handleFileImport(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      let parsedRuns = [], skipped = [];
+
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const ext = file.name.split('.').pop().toLowerCase();
+          if (ext === 'tcx') parsedRuns.push(...parseTCX(text));
+          else if (ext === 'gpx') parsedRuns.push(...parseGPX(text));
+          else if (ext === 'csv') parsedRuns.push(...parseCSV(text));
+          else skipped.push(`${file.name}: 未対応の形式`);
+        } catch (err) { skipped.push(`${file.name}: 読み込みエラー`); }
+      }
+
+      let addedCount = 0;
+      for (let i = 0; i < parsedRuns.length; i += 50) {
+        for (const run of parsedRuns.slice(i, i + 50)) {
+          const err = validateRun(run);
+          if (err) skipped.push(`${run.dateTime.slice(0, 10)}: ${err}`);
+          else { appState.runs.push(run); addedCount++; }
+        }
+        await new Promise(r => setTimeout(r, 0));
+      }
+
+      saveState(); refreshAll();
+      const resBox = document.getElementById('importResultBox');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <div class="font-bold text-emerald-300">取り込み完了: ${addedCount} 件追加 / スキップ ${skipped.length} 件</div>
+        ${skipped.length ? `<div class="text-[11px] text-amber-300 max-h-24 overflow-y-auto mt-1">${skipped.slice(0, 10).join('<br>')}${skipped.length > 10 ? `<br>...他 ${skipped.length - 10} 件` : ''}</div>` : ''}
+      `;
+      event.target.value = '';
+      showToast(`${addedCount}件のランを取り込みました`, 'success');
+    }
+
+    function parseTCX(xmlText) {
+      const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const out = [];
+      for (const act of Array.from(doc.getElementsByTagName('Activity'))) {
+        const startIso = act.getElementsByTagName('Id')[0]?.textContent?.trim();
+        let totalTime = 0, totalDist = 0, hrSum = 0, hrCnt = 0, cadSum = 0, cadCnt = 0;
+        for (const lap of Array.from(act.getElementsByTagName('Lap'))) {
+          totalTime += parseFloat(lap.getElementsByTagName('TotalTimeSeconds')[0]?.textContent || 0);
+          totalDist += parseFloat(lap.getElementsByTagName('DistanceMeters')[0]?.textContent || 0);
+        }
+        for (const tp of Array.from(act.getElementsByTagName('Trackpoint'))) {
+          const hr = parseFloat(tp.querySelector('HeartRateBpm > Value')?.textContent || 0);
+          if (hr > 40) { hrSum += hr; hrCnt++; }
+          const cad = parseFloat(tp.getElementsByTagName('RunCadence')[0]?.textContent || tp.getElementsByTagName('Cadence')[0]?.textContent || 0);
+          if (cad > 40) { cadSum += (cad < 120 ? cad * 2 : cad); cadCnt++; }
+        }
+        if (startIso && totalDist > 100 && totalTime > 30) {
+          const dt = new Date(startIso);
+          const localIso = isNaN(dt) ? startIso.slice(0, 16) : `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}T${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+          out.push({
+            id: 'tcx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            dateTime: localIso, distanceKm: Math.round((totalDist / 1000) * 100) / 100, durationSec: Math.round(totalTime),
+            avgHr: hrCnt ? Math.round(hrSum / hrCnt) : null, cadence: cadCnt ? Math.round(cadSum / cadCnt) : null,
+            gct: null, vo: null, stride: null, type: 'jog', source: 'tcx'
+          });
+        }
+      }
+      return out;
+    }
+
+    function parseGPX(xmlText) {
+      const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const trkpts = Array.from(doc.getElementsByTagName('trkpt'));
+      if (trkpts.length < 2) return [];
+      let totalDistM = 0, hrSum = 0, hrCnt = 0, firstTime = null, lastTime = null, prevLat = null, prevLon = null;
+      const haversine = (a1, o1, a2, o2) => {
+        const R = 6371000, dLat = (a2 - a1) * Math.PI / 180, dLon = (o2 - o1) * Math.PI / 180;
+        const a = Math.sin(dLat/2)**2 + Math.cos(a1*Math.PI/180)*Math.cos(a2*Math.PI/180)*Math.sin(dLon/2)**2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      };
+      for (const pt of trkpts) {
+        const lat = parseFloat(pt.getAttribute('lat')), lon = parseFloat(pt.getAttribute('lon'));
+        const tStr = pt.getElementsByTagName('time')[0]?.textContent;
+        if (tStr) { const t = new Date(tStr); if (!firstTime) firstTime = t; lastTime = t; }
+        if (prevLat !== null) totalDistM += haversine(prevLat, prevLon, lat, lon);
+        prevLat = lat; prevLon = lon;
+        const hrNode = pt.getElementsByTagNameNS('*', 'hr')[0];
+        if (hrNode) { const hr = parseFloat(hrNode.textContent); if (hr > 40) { hrSum += hr; hrCnt++; } }
+      }
+      if (!firstTime || !lastTime || totalDistM < 100) return [];
+      const localIso = `${firstTime.getFullYear()}-${String(firstTime.getMonth()+1).padStart(2,'0')}-${String(firstTime.getDate()).padStart(2,'0')}T${String(firstTime.getHours()).padStart(2,'0')}:${String(firstTime.getMinutes()).padStart(2,'0')}`;
+      return [{
+        id: 'gpx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        dateTime: localIso, distanceKm: Math.round((totalDistM / 1000) * 100) / 100, durationSec: Math.round((lastTime - firstTime) / 1000),
+        avgHr: hrCnt ? Math.round(hrSum / hrCnt) : null, cadence: null, gct: null, vo: null, stride: null, type: 'jog', source: 'gpx'
+      }];
+    }
+
+    function parseCSV(csvText) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      const parseLine = line => {
+        const res = []; let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          if (line[i] === '"') inQ = !inQ;
+          else if (line[i] === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
+          else cur += line[i];
+        }
+        res.push(cur.trim()); return res;
+      };
+      const headers = parseLine(lines[0]).map(h => h.replace(/^"|"$/g, '').trim());
+      const idxDate = headers.findIndex(h => h === '日付' || h === 'Date' || h === '開始日時');
+      const idxDist = headers.findIndex(h => h === '距離' || h === 'Distance');
+      const idxTime = headers.findIndex(h => h === 'タイム' || h === 'Time' || h === '時間');
+      const idxHr = headers.findIndex(h => h === '平均心拍数' || h === 'Avg HR');
+      const idxCad = headers.findIndex(h => h === '平均ピッチ' || h === 'Avg Run Cadence');
+      const idxGct = headers.findIndex(h => h === '平均接地時間' || h === 'Avg Ground Contact Time');
+      const idxVo = headers.findIndex(h => h === '平均上下動' || h === 'Avg Vertical Oscillation');
+      if (idxDate === -1 || idxDist === -1 || idxTime === -1) return [];
+
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseLine(lines[i]);
+        const rawDate = (cols[idxDate] || '').replace(/"/g, '').replace(/\//g, '-');
+        const dist = parseFloat((cols[idxDist] || '').replace(/[",]/g, ''));
+        const durSec = parseTimeToSec(cols[idxTime]);
+        if (!rawDate || isNaN(dist) || !durSec) continue;
+        const parseNum = idx => {
+          if (idx === -1) return null;
+          const v = (cols[idx] || '').replace(/[",]/g, '').trim();
+          if (!v || v === '--') return null;
+          const n = parseFloat(v); return isNaN(n) ? null : n;
+        };
+        out.push({
+          id: 'csv_' + Date.now() + '_' + i,
+          dateTime: rawDate.length >= 16 ? rawDate.slice(0, 16).replace(' ', 'T') : rawDate.slice(0, 10) + 'T07:00',
+          distanceKm: dist, durationSec: durSec, avgHr: parseNum(idxHr), cadence: parseNum(idxCad), gct: parseNum(idxGct), vo: parseNum(idxVo),
+          stride: null, type: 'jog', source: 'csv'
+        });
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // SCREENSHOT AI READER (Gemini API)
+    // =========================================================================
+    async function handleScreenshotUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const statusBox = document.getElementById('screenshotStatus');
+      statusBox.classList.remove('hidden');
+
+      try {
+        const base64Data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(',')[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: 'HUAWEI Health等のランニングワークアウト結果スクショから読み取れる数値のみをJSON抽出してください。読み取れない項目は推測せず必ずnullにしてください。' },
+              { inlineData: { mimeType: file.type || 'image/png', data: base64Data } }
+            ]
+          }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                date: { type: 'STRING', nullable: true },
+                distance_km: { type: 'NUMBER', nullable: true },
+                duration_sec: { type: 'NUMBER', nullable: true },
+                avg_hr: { type: 'NUMBER', nullable: true },
+                cadence_spm: { type: 'NUMBER', nullable: true },
+                ground_contact_time_ms: { type: 'NUMBER', nullable: true },
+                vertical_oscillation_cm: { type: 'NUMBER', nullable: true },
+                stride_cm: { type: 'NUMBER', nullable: true }
+              }
+            }
+          }
+        };
+
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        let result = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const resp = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (resp.ok) { result = await resp.json(); break; }
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('解析結果なし');
+        const data = JSON.parse(text);
+
+        if (data.date) document.getElementById('runDate').value = data.date;
+        if (data.distance_km) document.getElementById('runDistance').value = data.distance_km;
+        if (data.duration_sec) document.getElementById('runDuration').value = formatSecToTime(data.duration_sec);
+        if (data.avg_hr) document.getElementById('runAvgHr').value = Math.round(data.avg_hr);
+        if (data.cadence_spm) document.getElementById('runCadence').value = Math.round(data.cadence_spm);
+        if (data.ground_contact_time_ms) document.getElementById('runGct').value = Math.round(data.ground_contact_time_ms);
+        if (data.vertical_oscillation_cm) document.getElementById('runVo').value = data.vertical_oscillation_cm;
+        if (data.stride_cm) document.getElementById('runStride').value = Math.round(data.stride_cm);
+
+        showToast('スクショを読み取りました！下のフォームを確認して登録してください', 'success');
+      } catch (err) {
+        showToast('スクショの解析に失敗しました。手入力をご利用ください。', 'error');
+      } finally {
+        statusBox.classList.add('hidden');
+        event.target.value = '';
+      }
+    }
+
+    // =========================================================================
+    // SHARE, STATUS CODE, BACKUP, SAMPLE DATA
+    // =========================================================================
+    function copyXShareText() {
+      const r = currentRating, ab = r.abilities;
+      const mainApt = Object.entries(r.aptitudes).find(([, v]) => v.isMain);
+      const mainAptLabel = mainApt ? DISTANCES.find(d => d.key === mainApt[0])?.label : '-';
+      const sp = r.special.badge ? `【${r.special.label}】` : '';
+      const text = `🏃 ランニングサクセス個人版（HUAWEI最適化）\n${appState.profile.name || 'ランナー'} ${sp}\n総合力: ${r.rank.label} (${r.overall})\nスピード:${ab.speed} / 心肺:${ab.cardio} / 持久力:${ab.endurance}\n回復力:${ab.recovery} / 効率:${ab.efficiency} / レース巧者:${ab.raceCraft}\n主適性: ${mainAptLabel} (${mainApt ? mainApt[1].score.toFixed(1) : '-'})\n#ランニングサクセス`;
+      copyTextToClipboard(text, 'X投稿用テキストをコピーしました！');
+    }
+
+    function copyMyStatusCode() {
+      copyTextToClipboard(document.getElementById('myStatusCodeBox').value, 'ステータスコードをコピーしました');
+    }
+
+    function importFriendCode() {
+      const raw = document.getElementById('friendCodeInput').value.trim();
+      if (!raw.startsWith('RS1:')) { showToast('無効なステータスコードです', 'error'); return; }
+      try {
+        const data = JSON.parse(base64ToUtf8(raw.slice(4)));
+        if (!data.name || typeof data.overall !== 'number' || !data.abilities) throw new Error();
+        const idx = appState.friends.findIndex(f => f.name === data.name);
+        const entry = { id: 'fr_' + Date.now(), name: data.name, overall: data.overall, abilities: data.abilities, aptitudes: data.aptitudes || {}, updatedAt: data.updatedAt || todayISO() };
+        if (idx >= 0) appState.friends[idx] = entry; else appState.friends.push(entry);
+        saveState();
+        document.getElementById('friendCodeInput').value = '';
+        renderRankingTable();
+        showToast(`${data.name} を比較リストに追加しました`, 'success');
+      } catch (e) { showToast('コードの解析に失敗しました', 'error'); }
+    }
+
+    function deleteFriend(id) {
+      appState.friends = appState.friends.filter(f => f.id !== id);
+      saveState(); renderRankingTable();
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `running-success-backup-${todayISO()}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('バックアップJSONを書き出しました', 'success');
+    }
+
+    async function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed.profile || !Array.isArray(parsed.runs)) throw new Error();
+        appState = { ...createEmptyState(), ...parsed, profile: { ...createEmptyState().profile, ...parsed.profile } };
+        saveState(); refreshAll();
+        showToast('バックアップから復元しました', 'success');
+      } catch (e) { showToast('JSONファイルの形式が正しくありません', 'error'); }
+      event.target.value = '';
+    }
+
+    function confirmResetData() {
+      openConfirmModal('データ初期化', 'ローカルに保存されているラン・記録・基礎データをすべて削除します（GitHub設定は残ります）。', () => {
+        appState = createEmptyState();
+        saveState(false); refreshAll();
+        showToast('ローカルデータを初期化しました');
+      });
+    }
+
+    function loadSampleDataPrompt() {
+      openConfirmModal('サンプルデータを読み込む', 'HUAWEI Watch計測を想定した直近1か月分のラン・記録・基礎データを読み込みます（現在のデータは上書きされます）。', loadSampleData);
+    }
+
+    function loadSampleData() {
+      const today = new Date();
+      const isoDaysAgo = d => {
+        const dt = new Date(today.getTime() - d * 86400000);
+        return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+      };
+      appState = {
+        profile: {
+          name: 'ヨコハマランナー', age: 34, gender: 'male', vo2max: 55, rhr: 47, hrv: 68, sleepScore: 84, injuryFreeYears: 2.5, notes: '',
+          lifetimePBs: {
+            '5000m': { timeSec: 1175, date: '2024-11-10', unknownDate: false },
+            'half': { timeSec: 5340, date: '2025-02-16', unknownDate: false },
+            'full': { timeSec: 11520, date: null, unknownDate: true }
+          }
+        },
+        runs: [
+          { id: 's1', dateTime: `${isoDaysAgo(2)}T06:30`, distanceKm: 10.2, durationSec: 2958, avgHr: 148, cadence: 180, gct: 214, vo: 7.6, stride: 118, type: 'jog', source: 'tcx' },
+          { id: 's2', dateTime: `${isoDaysAgo(5)}T07:00`, distanceKm: 15.0, durationSec: 4140, avgHr: 156, cadence: 182, gct: 206, vo: 7.4, stride: 122, type: 'workout', source: 'tcx' },
+          { id: 's3', dateTime: `${isoDaysAgo(8)}T06:45`, distanceKm: 8.5, durationSec: 2550, avgHr: 145, cadence: 178, gct: 220, vo: 7.9, stride: 114, type: 'jog', source: 'tcx' },
+          { id: 's4', dateTime: `${isoDaysAgo(12)}T08:00`, distanceKm: 10.0, durationSec: 2520, avgHr: 172, cadence: 186, gct: 196, vo: 7.2, stride: 129, type: 'race', source: 'tcx' },
+          { id: 's5', dateTime: `${isoDaysAgo(16)}T06:30`, distanceKm: 12.0, durationSec: 3540, avgHr: 149, cadence: 179, gct: 218, vo: 7.7, stride: 116, type: 'jog', source: 'tcx' },
+          { id: 's6', dateTime: `${isoDaysAgo(20)}T07:15`, distanceKm: 20.0, durationSec: 5800, avgHr: 154, cadence: 180, gct: 215, vo: 7.8, stride: 117, type: 'jog', source: 'tcx' },
+          { id: 's7', dateTime: `${isoDaysAgo(25)}T06:40`, distanceKm: 10.0, durationSec: 2880, avgHr: 150, cadence: 181, gct: 212, vo: 7.5, stride: 119, type: 'workout', source: 'tcx' },
+          { id: 's8', dateTime: `${isoDaysAgo(42)}T07:00`, distanceKm: 10.0, durationSec: 2940, avgHr: 153, cadence: 178, gct: 222, vo: 8.0, stride: 115, type: 'jog', source: 'tcx' },
+          { id: 's9', dateTime: `${isoDaysAgo(65)}T07:00`, distanceKm: 10.0, durationSec: 3020, avgHr: 155, cadence: 176, gct: 226, vo: 8.2, stride: 113, type: 'jog', source: 'tcx' }
+        ],
+        records: [
+          { id: 'r1', distKey: '5000m', timeSec: 1192, date: isoDaysAgo(40), type: 'official' },
+          { id: 'r2', distKey: '10000m', timeSec: 2520, date: isoDaysAgo(12), type: 'official' },
+          { id: 'r3', distKey: 'half', timeSec: 5410, date: isoDaysAgo(95), type: 'official' }
+        ],
+        friends: []
+      };
+      saveState(); refreshAll(); switchTab('card');
+      showToast('サンプルデータを読み込みました！', 'success');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.getElementById('runDate').value = todayISO();
+      refreshAll();
+      if (isGhConfigured() && ghConfig.autoPull) {
+        pullFromGithub(true);
+      }
+    });
+  </script>
+</body>
+</html>
