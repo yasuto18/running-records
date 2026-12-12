@@ -1,17 +1,28 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T01:58:43.502Z",
+  "updatedAt": "2026-12-12T02:01:50.716Z",
   "profile": {
     "name": "",
-    "age": null,
-    "gender": "",
-    "vo2max": null,
-    "rhr": null,
+    "age": 27,
+    "gender": "male",
+    "vo2max": 65,
+    "rhr": 28,
     "hrv": null,
     "sleepScore": null,
     "injuryFreeYears": null,
     "notes": "",
-    "lifetimePBs": {}
+    "lifetimePBs": {
+      "half": {
+        "timeSec": 5783,
+        "date": "2026-11-21",
+        "unknownDate": false
+      },
+      "full": {
+        "timeSec": 14719,
+        "date": "2026-12-06",
+        "unknownDate": false
+      }
+    }
   },
   "runs": [
     {
