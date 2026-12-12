@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T01:55:13.518Z",
+  "updatedAt": "2026-12-12T01:58:43.502Z",
   "profile": {
     "name": "",
     "age": null,
@@ -13,7 +13,138 @@
     "notes": "",
     "lifetimePBs": {}
   },
-  "runs": [],
+  "runs": [
+    {
+      "id": "tcx_1797040721310_1hi3",
+      "dateTime": "2026-11-21T09:47",
+      "distanceKm": 21.12,
+      "durationSec": 5783,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721317_njga",
+      "dateTime": "2026-11-16T06:55",
+      "distanceKm": 3.5,
+      "durationSec": 1247,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721322_0a4q",
+      "dateTime": "2026-11-30T07:02",
+      "distanceKm": 3.59,
+      "durationSec": 1113,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721359_evqf",
+      "dateTime": "2026-11-14T07:38",
+      "distanceKm": 21.11,
+      "durationSec": 6175,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721366_mcfp",
+      "dateTime": "2026-11-19T06:58",
+      "distanceKm": 3.51,
+      "durationSec": 1079,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721371_tfca",
+      "dateTime": "2026-12-02T07:00",
+      "distanceKm": 3.56,
+      "durationSec": 1143,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721378_ylgm",
+      "dateTime": "2026-11-17T06:55",
+      "distanceKm": 5.04,
+      "durationSec": 1556,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721383_a9yj",
+      "dateTime": "2026-12-01T06:51",
+      "distanceKm": 3.55,
+      "durationSec": 1061,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721387_7ocs",
+      "dateTime": "2026-12-04T07:02",
+      "distanceKm": 2.12,
+      "durationSec": 799,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    },
+    {
+      "id": "tcx_1797040721477_qc24",
+      "dateTime": "2026-12-06T09:06",
+      "distanceKm": 42.47,
+      "durationSec": 14719,
+      "avgHr": null,
+      "cadence": null,
+      "gct": null,
+      "vo": null,
+      "stride": null,
+      "type": "jog",
+      "source": "tcx"
+    }
+  ],
   "records": [],
   "friends": []
 }
